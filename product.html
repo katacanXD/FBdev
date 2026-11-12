@@ -2,16 +2,35 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;600;700&display=swap">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Фара круглая в комплекте для Yamaha YBR 125 — Bikes4all.">
     <title>Фара круглая в комплекте — Bikes4all</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
+
+<a class="skip-link" href="#main">Перейти к основному содержимому</a>
 <header class="site-header">
     <div class="site-header__inner">
         <a class="site-header__logo" href="index.html">Bikes4all</a>
-        <nav class="site-nav" aria-label="Основная навигация">
+
+        <button
+                class="site-nav__toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-nav"
+        >
+            <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Меню</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
             <ul class="site-nav__list">
                 <li class="site-nav__item">
                     <a class="site-nav__link" href="index.html">Главная</a>
@@ -38,65 +57,101 @@
         </nav>
     </div>
 </header>
-<main>
+<main id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <a class="breadcrumbs__link" href="index.html">Главная</a>
         <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
         <span class="breadcrumbs__current">Фара круглая в комплекте</span>
     </nav>
     <section class="section">
-        <article class="product-card product-card--featured">
-            <div class="product-card__badges">
-                <span class="product-card__badge product-card__badge--hit">Хит</span>
+        <article class="product-detail">
+            <div class="product-detail__media">
+                <div class="product-card__badges">
+                    <span class="product-card__badge product-card__badge--hit">Хит</span>
+                </div>
+                <picture class="product-card__media">
+                    <source type="image/webp"
+                            srcset="images/fara-320.webp 320w, images/fara-500.webp 500w"
+                            sizes="(min-width: 900px) 520px, 92vw">
+                    <img class="product-card__photo product-card__photo--large"
+                         src="images/fara-kruglaya-komplekt-yamaha-ybr125-2009.jpg"
+                         srcset="images/fara-320.jpg 320w, images/fara-kruglaya-komplekt-yamaha-ybr125-2009.jpg 500w"
+                         sizes="(min-width: 900px) 520px, 92vw"
+                         alt="Фара круглая в комплекте для Yamaha YBR 125"
+                         width="500" height="500"
+                         decoding="async">
+                </picture>
             </div>
-            <img class="product-card__photo product-card__photo--large" src="images/fara-kruglaya-komplekt-yamaha-ybr125-2009.jpg"
-                 alt="Фара круглая в комплекте для Yamaha YBR 125">
-            <h1 class="product-card__title">Фара круглая в комплекте</h1>
-            <p class="product-card__rating product-card__rating--large" aria-label="Рейтинг 4.8 из 5, 126 отзывов">
-                <span class="product-card__stars" style="--rating: 4.8" aria-hidden="true">★★★★★</span>
-                <span class="product-card__rating-value">4.8</span>
-                <span class="product-card__reviews">126 отзывов</span>
-            </p>
-            <p class="product-card__description">
-                Круглая фара в сборе: корпус, стекло и кронштейн. В комплекте идут
-                поворотники — всё подходит на Yamaha YBR 125 2009 года без доработок.
-            </p>
-            <p class="product-card__price">3 200 руб.</p>
-            <a class="button button--primary product-card__button" href="order.html">Оформить заявку</a>
+
+            <div class="product-detail__info">
+                <p class="hero__eyebrow">Запчасти Yamaha YBR 125</p>
+                <h1 class="product-detail__title">Фара круглая в комплекте</h1>
+                <p class="product-card__rating product-card__rating--large">
+                    <span class="product-card__stars" style="--rating: 4.8" aria-hidden="true">★★★★★</span>
+                    <span class="visually-hidden">Рейтинг </span><span class="product-card__rating-value">4.8</span><span class="visually-hidden"> из 5, </span><span class="product-card__reviews">126 отзывов</span>
+                </p>
+                <p class="product-detail__description">
+                    Круглая фара в сборе: корпус, стекло и кронштейн. В комплекте идут
+                    поворотники — всё подходит на Yamaha YBR 125 2009 года без доработок.
+                </p>
+                <p class="product-detail__price">3 200 руб.</p>
+                <div class="product-detail__actions">
+                    <a class="button button--primary" href="order.html">Оформить заявку</a>
+                    <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
+                </div>
+            </div>
         </article>
     </section>
-    <section class="section" aria-label="Характеристики товара">
-        <table class="product-table">
-            <caption>Характеристики товара</caption>
-            <thead>
-            <tr>
-                <th>Параметр</th>
-                <th>Значение</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>Категория</td>
-                <td>Запчасти Yamaha YBR 125</td>
-            </tr>
-            <tr>
-                <td>Цена</td>
-                <td>3 200 руб.</td>
-            </tr>
-            <tr>
-                <td>Наличие</td>
-                <td>В наличии</td>
-            </tr>
-            </tbody>
-        </table>
+    <section class="section" aria-labelledby="product-specs-title">
+        <h2 class="section__title" id="product-specs-title">Характеристики</h2>
+        <div class="table-wrapper">
+            <table class="product-table">
+                <caption>Характеристики товара</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Параметр</th>
+                    <th scope="col">Значение</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <th scope="row">Категория</th>
+                    <td>Запчасти Yamaha YBR 125</td>
+                </tr>
+                <tr>
+                    <th scope="row">Совместимость</th>
+                    <td>Yamaha YBR 125, 2009 год</td>
+                </tr>
+                <tr>
+                    <th scope="row">Комплектация</th>
+                    <td>Фара в сборе, кронштейн, два поворотника</td>
+                </tr>
+                <tr>
+                    <th scope="row">Артикул</th>
+                    <td>B4A-2409</td>
+                </tr>
+                <tr>
+                    <th scope="row">Цена</th>
+                    <td>3 200 руб.</td>
+                </tr>
+                <tr>
+                    <th scope="row">Наличие</th>
+                    <td>В наличии</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </section>
-    <section class="section" aria-label="Отзывы покупателей">
+    <section class="section">
         <h2 class="section__title">Отзывы</h2>
         <div class="reviews">
             <article class="review">
                 <p class="review__header">
                     <span class="review__author">Алексей</span>
-                    <span class="product-card__stars" style="--rating: 5" aria-hidden="true">★★★★★</span>
+                    <span class="review__rating">
+                        <span class="product-card__stars" style="--rating: 5" aria-hidden="true">★★★★★</span>
+                        <span class="visually-hidden">Оценка 5 из 5</span>
+                    </span>
                 </p>
                 <p class="review__text">
                     Фара встала как родная: крепления совпали без доработок, зазоры ровные, регулировка не сбилась.
@@ -109,7 +164,10 @@
             <article class="review">
                 <p class="review__header">
                     <span class="review__author">Марина</span>
-                    <span class="product-card__stars" style="--rating: 4.5" aria-hidden="true">★★★★★</span>
+                    <span class="review__rating">
+                        <span class="product-card__stars" style="--rating: 4.5" aria-hidden="true">★★★★★</span>
+                        <span class="visually-hidden">Оценка 4,5 из 5</span>
+                    </span>
                 </p>
                 <p class="review__text">
                     Кронштейн пришлось чуть подогнуть по месту, но это заняло пару минут и не испортило вид.
@@ -122,7 +180,10 @@
             <article class="review">
                 <p class="review__header">
                     <span class="review__author">Сергей</span>
-                    <span class="product-card__stars" style="--rating: 5" aria-hidden="true">★★★★★</span>
+                    <span class="review__rating">
+                        <span class="product-card__stars" style="--rating: 5" aria-hidden="true">★★★★★</span>
+                        <span class="visually-hidden">Оценка 5 из 5</span>
+                    </span>
                 </p>
                 <p class="review__text">
                     Заказывал боковое зеркало с подогревом. Пришло быстро, упаковано в пузырчатую плёнку и коробку,
@@ -135,7 +196,10 @@
             <article class="review">
                 <p class="review__header">
                     <span class="review__author">Ольга</span>
-                    <span class="product-card__stars" style="--rating: 4.5" aria-hidden="true">★★★★★</span>
+                    <span class="review__rating">
+                        <span class="product-card__stars" style="--rating: 4.5" aria-hidden="true">★★★★★</span>
+                        <span class="visually-hidden">Оценка 4,5 из 5</span>
+                    </span>
                 </p>
                 <p class="review__text">
                     Брала решётку радиатора. В целом качество порадовало: пластик плотный, не хрупкий,
@@ -146,13 +210,27 @@
             </article>
         </div>
     </section>
+    <a class="scroll-top" href="#" aria-label="Наверх страницы">↑</a>
 </main>
 <footer class="site-footer">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-</footer>
+    <div class="site-footer__inner">
+        <div>
+            <p>&copy; 2026 Bikes4all — учебный проект.</p>
+            <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+        </div>
+        <nav aria-label="Навигация в подвале">
+            <ul class="site-footer__nav">
+                <li><a class="site-footer__link" href="index.html">Главная</a></li>
+                <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+                <li><a class="site-footer__link" href="order.html">Заявка</a></li>
+                <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
 
-<a class="scroll-top" href="#" aria-label="Наверх страницы">↑</a>
+    <p class="site-footer__brand" aria-hidden="true">Bikes4all</p>
+</footer>
 
 </body>
 </html>
+

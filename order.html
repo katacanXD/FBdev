@@ -2,16 +2,34 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;600;700&display=swap">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Форма оформления заявки учебного интернет-магазина.">
     <title>Оформление заявки — Bikes4all</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+
+<a class="skip-link" href="#main">Перейти к основному содержимому</a>
 <header class="site-header">
     <div class="site-header__inner">
         <a class="site-header__logo" href="index.html">Bikes4all</a>
-        <nav class="site-nav" aria-label="Основная навигация">
+
+        <button
+                class="site-nav__toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-nav"
+        >
+            <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Меню</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
             <ul class="site-nav__list">
                 <li class="site-nav__item">
                     <a class="site-nav__link" href="index.html">Главная</a>
@@ -23,7 +41,7 @@
                     <a class="site-nav__link" href="contacts.html">Контакты</a>
                 </li>
                 <li class="site-nav__item">
-                    <a class="site-nav__link site-nav__link--active" href="order.html">Заявка</a>
+                    <a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заявка</a>
                 </li>
                 <li class="site-nav__item">
                     <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
@@ -38,20 +56,26 @@
         </nav>
     </div>
 </header>
-<main>
+<main id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <a class="breadcrumbs__link" href="index.html">Главная</a>
         <span class="breadcrumbs__current">Заявка</span>
     </nav>
     <section class="section">
+        <p class="section__kicker">Заявка</p>
         <h1 class="section__title">Оформление заявки</h1>
-        <p>
+        <p class="section__lead">
             Заполните форму, чтобы оставить заявку на товар или получить
-            консультацию. Поля, отмеченные как обязательные, нужно заполнить.
+            консультацию. Мы ответим по указанным контактам в рабочее время.
         </p>
         <form class="order-form" id="order-form" action="#" method="post" novalidate>
+            <p class="order-form__hint" id="order-form-note">
+                Поля, отмеченные звёздочкой (<span aria-hidden="true">*</span>), обязательны для заполнения.
+            </p>
             <div class="order-form__field">
-                <label class="order-form__label" for="order-name">Имя</label>
+                <label class="order-form__label" for="order-name">
+                    Имя <span class="form-required" aria-hidden="true">*</span>
+                </label>
                 <input
                         class="order-form__input"
                         id="order-name"
@@ -64,7 +88,9 @@
                 >
             </div>
             <div class="order-form__field">
-                <label class="order-form__label" for="order-email">E-mail</label>
+                <label class="order-form__label" for="order-email">
+                    E-mail <span class="form-required" aria-hidden="true">*</span>
+                </label>
                 <input
                         class="order-form__input"
                         id="order-email"
@@ -76,7 +102,9 @@
                 >
             </div>
             <div class="order-form__field">
-                <label class="order-form__label" for="order-phone">Телефон</label>
+                <label class="order-form__label" for="order-phone">
+                    Телефон <span class="form-required" aria-hidden="true">*</span>
+                </label>
                 <input
                         class="order-form__input"
                         id="order-phone"
@@ -85,9 +113,10 @@
                         inputmode="tel"
                         placeholder="+7 (900) 000-00-00"
                         pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+                        aria-describedby="order-phone-hint"
                         required
                 >
-                <small class="order-form__hint">Формат: +7 (900) 000-00-00</small>
+                <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
             </div>
             <div class="order-form__field">
                 <label class="order-form__label" for="order-date">Дата связи</label>
@@ -99,7 +128,9 @@
                 >
             </div>
             <div class="order-form__field">
-                <label class="order-form__label" for="order-topic">Тема заявки</label>
+                <label class="order-form__label" for="order-topic">
+                    Тема заявки <span class="form-required" aria-hidden="true">*</span>
+                </label>
                 <select class="order-form__select" id="order-topic" name="topic" required>
                     <option value="">Выберите тему</option>
                     <option value="product">Заказ товара</option>
@@ -114,11 +145,11 @@
                         id="order-comment"
                         name="comment"
                         rows="4"
-                        placeholder="Укажите дополнительную информацию"
+                        placeholder="Укажите модель, год выпуска и что нужно подобрать"
                 ></textarea>
             </div>
-            <div class="order-form__field">
-                <label class="order-form__label">
+            <div class="order-form__field order-form__field--wide">
+                <label class="order-form__label order-form__label--checkbox">
                     <input
                             class="order-form__checkbox"
                             id="order-agreement"
@@ -126,24 +157,40 @@
                             type="checkbox"
                             required
                     >
-                    Я согласен на обработку данных
+                    <span>
+                        Я согласен на обработку данных
+                        <span class="form-required" aria-hidden="true">*</span>
+                    </span>
                 </label>
             </div>
             <div class="order-form__actions">
                 <button class="button button--primary" type="submit">Отправить заявку</button>
             </div>
         </form>
-        <p class="success-message" id="success-message" hidden>
+        <p class="success-message" id="success-message" role="status" tabindex="-1" hidden>
             Заявка отправлена! Мы свяжемся с вами в указанную дату.
         </p>
     </section>
+    <a class="scroll-top" href="#" aria-label="Наверх страницы">↑</a>
 </main>
 <footer class="site-footer">
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-</footer>
+    <div class="site-footer__inner">
+        <div>
+            <p>&copy; 2026 Bikes4all — учебный проект.</p>
+            <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+        </div>
+        <nav aria-label="Навигация в подвале">
+            <ul class="site-footer__nav">
+                <li><a class="site-footer__link" href="index.html">Главная</a></li>
+                <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+                <li><a class="site-footer__link" href="order.html">Заявка</a></li>
+                <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
 
-<a class="scroll-top" href="#" aria-label="Наверх страницы">↑</a>
+    <p class="site-footer__brand" aria-hidden="true">Bikes4all</p>
+</footer>
 
 <script src="js/main.js" defer></script>
 
