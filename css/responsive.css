@@ -133,10 +133,6 @@ main {
     gap: clamp(24px, 5vw, 44px);
 }
 
-.hero__image {
-    max-width: 300px;
-}
-
 /* ===============================
    5. Сетка преимуществ
    =============================== */
@@ -273,10 +269,6 @@ main {
     .hero__actions {
         display: flex;
         flex-wrap: wrap;
-    }
-
-    .hero__image {
-        max-width: 360px;
     }
 
     .order-form__actions {

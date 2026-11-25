@@ -495,7 +495,6 @@ a:hover {
     display: block;
     width: 100%;
     margin-inline: auto;
-    aspect-ratio: 4 / 3;
     object-fit: contain;
     background-color: var(--color-plate);
 }
@@ -512,11 +511,6 @@ a:hover {
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-muted-2);
-}
-
-.hero__caption::before {
-    content: "01";
-    color: var(--color-accent);
 }
 
 /* Раздел */
@@ -1489,7 +1483,8 @@ a:hover {
 /* Крупный декоративный вордмарк в подвале. */
 .site-footer .site-footer__brand {
     width: min(100% - 2 * var(--container-gutter), var(--container-width));
-    margin: 8px auto 0;
+    margin: 20px auto 0;
+    padding-bottom: 16px;
     font-family: var(--font-display);
     font-size: clamp(44px, 12.5vw, 150px);
     font-weight: 800;
