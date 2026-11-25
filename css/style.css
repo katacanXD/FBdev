@@ -502,7 +502,7 @@ a:hover {
 
 .hero__caption {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 10px;
     margin: 0;
     padding-top: var(--space-sm);
