@@ -5,12 +5,13 @@
     <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Главная страница учебного интернет-магазина.">
-    <title>Bikes4all</title>
+    <meta name="description" content="Запчасти для Yamaha YBR 125: оптика, зеркала, пластик и детали двигателя. Подбор по модели и году, доставка по России.">
+    <title>Bikes4all — запчасти для Yamaha YBR 125</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -62,11 +63,13 @@
 <main id="main">
     <section class="hero">
         <div class="hero__content">
-            <p class="hero__eyebrow">Запчасти Yamaha YBR 125</p>
-            <h1 class="hero__title">Bikes4all</h1>
+            <p class="hero__eyebrow">Bikes4all — каталог запчастей</p>
+            <h1 class="hero__title">
+                Запчасти для <span class="hero__title-accent">Yamaha YBR&nbsp;125</span>
+            </h1>
             <p class="hero__lead">
-                Фары, поворотники, зеркала и расходники для Yamaha YBR 125.
-                Помогаем подобрать деталь по году выпуска и отправляем заказ
+                Оптика, зеркала, пластик и детали двигателя. Подбираем по модели
+                и году выпуска, сверяем комплектацию и отправляем заказ
                 в любой регион.
             </p>
             <div class="hero__actions">
@@ -84,29 +87,32 @@
                     отправка заказа
                 </li>
                 <li class="hero__meta-item">
-                    <span class="hero__meta-value">YBR 125</span>
-                    2004–2015 годов
+                    <span class="hero__meta-value">2004–2015</span>
+                    годы выпуска YBR 125
                 </li>
             </ul>
         </div>
 
-        <picture class="hero__media">
-            <source media="(min-width: 900px)"
-                    srcset="images/hero-desktop.webp"
-                    type="image/webp">
-            <source media="(min-width: 640px)"
-                    srcset="images/hero-tablet.webp"
-                    type="image/webp">
-            <source srcset="images/hero-mobile.webp" type="image/webp">
-            <source media="(min-width: 900px)" srcset="images/hero-desktop.jpg">
-            <source media="(min-width: 640px)" srcset="images/hero-tablet.jpg">
-            <img class="hero__image"
-                 src="images/hero-mobile.jpg"
-                 alt="Фара круглая в комплекте с поворотниками для Yamaha YBR 125"
-                 width="500" height="500"
-                 fetchpriority="high"
-                 decoding="async">
-        </picture>
+        <figure class="hero__media">
+            <picture>
+                <source media="(min-width: 900px)"
+                        srcset="images/hero-desktop.webp"
+                        type="image/webp">
+                <source media="(min-width: 640px)"
+                        srcset="images/hero-tablet.webp"
+                        type="image/webp">
+                <source srcset="images/hero-mobile.webp" type="image/webp">
+                <source media="(min-width: 900px)" srcset="images/hero-desktop.jpg">
+                <source media="(min-width: 640px)" srcset="images/hero-tablet.jpg">
+                <img class="hero__image"
+                     src="images/hero-mobile.jpg"
+                     alt="Фара круглая в комплекте с поворотниками для Yamaha YBR 125"
+                     width="500" height="500"
+                     fetchpriority="high"
+                     decoding="async">
+            </picture>
+            <figcaption class="hero__caption">Фара, кронштейн и поворотники в комплекте</figcaption>
+        </figure>
     </section>
 
     <section class="section" id="advantages">
@@ -164,11 +170,11 @@
                 <picture class="product-card__media">
                         <source type="image/webp"
                                 srcset="images/fara-320.webp 320w, images/fara-500.webp 500w"
-                                sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw">
+                                sizes="(min-width: 640px) 33vw, 92vw">
                         <img class="product-card__photo"
                              src="images/fara-kruglaya-komplekt-yamaha-ybr125-2009.jpg"
                              srcset="images/fara-320.jpg 320w, images/fara-kruglaya-komplekt-yamaha-ybr125-2009.jpg 500w"
-                             sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
+                             sizes="(min-width: 640px) 33vw, 92vw"
                              alt="Фара круглая в комплекте для Yamaha YBR 125"
                              width="500" height="500"
                              loading="lazy" decoding="async">
@@ -181,7 +187,7 @@
                 <p class="product-card__description">Фара в сборе с кронштейном и поворотниками для YBR 125 2009 года.</p>
                 <p class="product-card__price">3 200 руб.</p>
                 <div class="product-card__actions">
-                    <button class="button button--primary product-card__button" type="button" data-product="Фара круглая в комплекте">
+                    <button class="button button--primary product-card__button" type="button" data-product="Фара круглая в комплекте" data-product-id="fara-2009">
                         Заказать
                     </button>
                     <a class="button button--secondary" href="product.html">Подробнее</a>
@@ -192,11 +198,11 @@
                 <picture class="product-card__media">
                         <source type="image/webp"
                                 srcset="images/povorotniki-320.webp 320w, images/povorotniki-375.webp 375w"
-                                sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw">
+                                sizes="(min-width: 640px) 33vw, 92vw">
                         <img class="product-card__photo"
                              src="images/povorotniki-zadnie-yamaha-ybr-125-2004-2008.png"
                              srcset="images/povorotniki-320.png 320w, images/povorotniki-zadnie-yamaha-ybr-125-2004-2008.png 375w"
-                             sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
+                             sizes="(min-width: 640px) 33vw, 92vw"
                              alt="Задние поворотники для Yamaha YBR 125"
                              width="375" height="500"
                              loading="lazy" decoding="async">
@@ -209,7 +215,7 @@
                 <p class="product-card__description">Пара поворотников с резиновыми ножками для YBR 125 2004–2008 годов.</p>
                 <p class="product-card__price">1 450 руб.</p>
                 <div class="product-card__actions">
-                    <button class="button button--primary product-card__button" type="button" data-product="Задние поворотники">
+                    <button class="button button--primary product-card__button" type="button" data-product="Задние поворотники" data-product-id="povorotniki-2004">
                         Заказать
                     </button>
                     <a class="button button--secondary" href="product.html">Подробнее</a>
@@ -223,11 +229,11 @@
                 <picture class="product-card__media">
                         <source type="image/webp"
                                 srcset="images/panel-320.webp 320w, images/panel-500.webp 500w"
-                                sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw">
+                                sizes="(min-width: 640px) 33vw, 92vw">
                         <img class="product-card__photo"
                              src="images/pribornaya-panel-ybr-125.jpg"
                              srcset="images/panel-320.jpg 320w, images/pribornaya-panel-ybr-125.jpg 500w"
-                             sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
+                             sizes="(min-width: 640px) 33vw, 92vw"
                              alt="Приборная панель для Yamaha YBR 125"
                              width="500" height="500"
                              loading="lazy" decoding="async">
@@ -240,7 +246,7 @@
                 <p class="product-card__description">Спидометр и тахометр с подсветкой, разъёмы в комплекте.</p>
                 <p class="product-card__price">4 900 руб.</p>
                 <div class="product-card__actions">
-                    <button class="button button--primary product-card__button" type="button" data-product="Приборная панель">
+                    <button class="button button--primary product-card__button" type="button" data-product="Приборная панель" data-product-id="panel-2004">
                         Заказать
                     </button>
                     <a class="button button--secondary" href="product.html">Подробнее</a>
@@ -254,11 +260,11 @@
                 <picture class="product-card__media">
                         <source type="image/webp"
                                 srcset="images/zerkala-320.webp 320w, images/zerkala-375.webp 375w"
-                                sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw">
+                                sizes="(min-width: 640px) 33vw, 92vw">
                         <img class="product-card__photo"
                              src="images/zerkala-yamaha-ybr-125-novogo-obrazca.png"
                              srcset="images/zerkala-320.png 320w, images/zerkala-yamaha-ybr-125-novogo-obrazca.png 375w"
-                             sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
+                             sizes="(min-width: 640px) 33vw, 92vw"
                              alt="Зеркала нового образца для Yamaha YBR 125"
                              width="375" height="500"
                              loading="lazy" decoding="async">
@@ -271,7 +277,7 @@
                 <p class="product-card__description">Пара зеркал в чёрных корпусах, регулируемые ножки, крепление M10.</p>
                 <p class="product-card__price">1 900 руб.</p>
                 <div class="product-card__actions">
-                    <button class="button button--primary product-card__button" type="button" data-product="Зеркала нового образца">
+                    <button class="button button--primary product-card__button" type="button" data-product="Зеркала нового образца" data-product-id="zerkala-new">
                         Заказать
                     </button>
                     <a class="button button--secondary" href="product.html">Подробнее</a>
@@ -286,11 +292,11 @@
                 <picture class="product-card__media">
                         <source type="image/webp"
                                 srcset="images/cilindr-320.webp 320w, images/cilindr-500.webp 500w"
-                                sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw">
+                                sizes="(min-width: 640px) 33vw, 92vw">
                         <img class="product-card__photo"
                              src="images/cilindr-150cc-yamaha-ybr125-komplekt.jpg"
                              srcset="images/cilindr-320.jpg 320w, images/cilindr-150cc-yamaha-ybr125-komplekt.jpg 500w"
-                             sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
+                             sizes="(min-width: 640px) 33vw, 92vw"
                              alt="Цилиндр 150 см³ в комплекте для Yamaha YBR 125"
                              width="500" height="500"
                              loading="lazy" decoding="async">
@@ -303,7 +309,7 @@
                 <p class="product-card__description">Цилиндр с поршнем и кольцами: прибавка мощности без доработок.</p>
                 <p class="product-card__price">8 500 руб.</p>
                 <div class="product-card__actions">
-                    <button class="button button--primary product-card__button" type="button" data-product="Цилиндр 150 см³ в комплекте">
+                    <button class="button button--primary product-card__button" type="button" data-product="Цилиндр 150 см³ в комплекте" data-product-id="cilindr-150">
                         Заказать
                     </button>
                     <a class="button button--secondary" href="product.html">Подробнее</a>
@@ -317,11 +323,11 @@
                 <picture class="product-card__media">
                         <source type="image/webp"
                                 srcset="images/dugi-320.webp 320w, images/dugi-500.webp 500w"
-                                sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw">
+                                sizes="(min-width: 640px) 33vw, 92vw">
                         <img class="product-card__photo"
                              src="images/dugi-zashhitnye-yamaha-ybr-125-vid-3.png"
                              srcset="images/dugi-320.png 320w, images/dugi-zashhitnye-yamaha-ybr-125-vid-3.png 500w"
-                             sizes="(min-width: 1280px) 250px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
+                             sizes="(min-width: 640px) 33vw, 92vw"
                              alt="Защитные дуги для Yamaha YBR 125"
                              width="500" height="376"
                              loading="lazy" decoding="async">
@@ -334,13 +340,24 @@
                 <p class="product-card__description">Дуги двигателя с чёрным покрытием, крепление в штатные точки.</p>
                 <p class="product-card__price">2 800 руб.</p>
                 <div class="product-card__actions">
-                    <button class="button button--primary product-card__button" type="button" data-product="Дуги защитные">
+                    <button class="button button--primary product-card__button" type="button" data-product="Дуги защитные" data-product-id="dugi-zashchitnye">
                         Заказать
                     </button>
                     <a class="button button--secondary" href="product.html">Подробнее</a>
                 </div>
             </article>
         </div>
+    </section>
+
+    <section class="section js-check" aria-labelledby="js-check-title">
+        <p class="section__kicker">Практическая работа №15 · JavaScript</p>
+        <h2 class="section__title" id="js-check-title">Проверка JavaScript</h2>
+        <p class="section__lead">
+            Учебный блок: объект товара, расчёт скидки, определение статуса
+            и безопасный вывод текста на страницу через <code>textContent</code>.
+        </p>
+        <p class="js-message" aria-live="polite">JavaScript пока не выполнился.</p>
+        <pre class="product-output" tabindex="0" aria-label="Результат работы функций">Ожидание данных…</pre>
     </section>
 
     <p class="success-message" id="success-message" role="status" tabindex="-1" hidden>
@@ -374,7 +391,7 @@
     <p class="order-dialog__product" id="order-dialog-product" hidden></p>
 
     <form class="order-form" id="order-form" action="#" method="post" novalidate>
-        <input id="selected-product" name="selected-product" type="hidden">
+        <input id="selected-product" name="product" type="hidden">
 
         <p class="order-form__hint" id="order-form-note">
             Поля, отмеченные звёздочкой (<span aria-hidden="true">*</span>), обязательны для заполнения.
@@ -423,9 +440,10 @@
                     inputmode="tel"
                     placeholder="+7 (900) 000-00-00"
                     pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+                    aria-describedby="order-phone-hint"
                     required
             >
-            <small class="order-form__hint">Формат: +7 (900) 000-00-00</small>
+            <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
         </div>
 
         <div class="order-form__field">

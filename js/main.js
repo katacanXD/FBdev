@@ -68,9 +68,9 @@ const dialogProductName = document.getElementById('order-dialog-product');
 if (orderDialog && selectedProductInput) {
     orderButtons.forEach((button) => {
         button.addEventListener('click', () => {
-            // Записываем название товара в скрытое поле формы
-            // и показываем его пользователю в заголовке окна.
-            selectedProductInput.value = button.dataset.product;
+            // В скрытое поле пишем id товара для API,
+            // а пользователю показываем название.
+            selectedProductInput.value = button.dataset.productId || button.dataset.product;
 
             if (dialogProductName) {
                 dialogProductName.textContent = `Товар: ${button.dataset.product}`;
@@ -252,6 +252,47 @@ function showSuccessMessage(message) {
 }
 
 /**
+ * Собирает данные формы в обычный объект для отправки на сервер.
+ */
+function collectFormData(form) {
+    const data = Object.fromEntries(new FormData(form).entries());
+    const agreement = form.querySelector('[name="agreement"]');
+
+    data.agreement = agreement ? agreement.checked : false;
+
+    return data;
+}
+
+/**
+ * Отправляет заявку на Go-сервер (папка server/).
+ * Если сайт открыт как статика без сервера, форма остаётся
+ * демонстрационной: показываем успех и пишем причину в консоль.
+ */
+async function sendOrderToServer(order) {
+    try {
+        const response = await fetch('api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(order)
+        });
+
+        if (!response.ok) {
+            const problem = await response.json().catch(() => ({}));
+            console.warn('Заявка не сохранена на сервере:', response.status, problem);
+            return;
+        }
+
+        const saved = await response.json();
+        console.info('Заявка сохранена на Go-сервере, номер:', saved.id);
+    } catch (error) {
+        console.info(
+            'Go-сервер недоступен — заявка обработана в демонстрационном режиме.',
+            error.message
+        );
+    }
+}
+
+/**
  * Навешивает валидацию на форму заявки или обратной связи.
  */
 function setupForm(formId, successId, dialogToClose) {
@@ -263,12 +304,15 @@ function setupForm(formId, successId, dialogToClose) {
     }
 
     form.addEventListener('submit', (event) => {
-        // Отменяем стандартную отправку: backend пока не подключён.
+        // Отменяем стандартную отправку: данные уходят на Go-сервер
+        // через fetch, а без сервера форма работает как демонстрация.
         event.preventDefault();
 
         if (!validateForm(form)) {
             return;
         }
+
+        const order = collectFormData(form);
 
         form.reset();
 
@@ -284,6 +328,12 @@ function setupForm(formId, successId, dialogToClose) {
         }
 
         showSuccessMessage(success);
+
+        // На Go-сервер уходит только заявка: у формы обратной связи
+        // другая структура полей, для неё API пока не предусмотрено.
+        if (formId === 'order-form') {
+            sendOrderToServer(order);
+        }
     });
 
     // Проверяем поле, когда пользователь его покидает.
@@ -293,6 +343,13 @@ function setupForm(formId, successId, dialogToClose) {
         }
 
         field.addEventListener('blur', () => {
+            // Пустые поля и чекбокс проверяем только при отправке формы:
+            // иначе после успешной отправки и reset() появлялась бы
+            // ошибка «Заполните это поле» на уже очищенном поле.
+            if (field.type === 'checkbox' || field.value.trim() === '') {
+                return;
+            }
+
             if (!field.checkValidity()) {
                 showFieldError(field);
             }
@@ -341,3 +398,107 @@ scrollTopLinks.forEach((link) => {
 
 window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
 updateScrollTopVisibility();
+
+// ======================================================
+// 5. Практическая работа №15 — товар, расчёты и вывод
+// ======================================================
+//
+// Функции работают с объектом товара из js/data.js.
+// Сначала считаем числа, а строку форматируем в самом конце:
+// так цена не превращается в строку раньше времени.
+// На страницу данные выводятся через textContent, а не innerHTML:
+// textContent показывает строку как текст и не выполняет разметку.
+
+const priceFormatter = new Intl.NumberFormat('ru-RU', {
+    maximumFractionDigits: 0
+});
+
+/**
+ * Форматирует число в цену: 3200 → «3 200 руб.».
+ */
+function formatPrice(price) {
+    return `${priceFormatter.format(price)} руб.`;
+}
+
+/**
+ * Размер скидки в рублях.
+ */
+function calculateDiscount(price, discountPercent) {
+    return price * discountPercent / 100;
+}
+
+/**
+ * Итоговая цена после скидки.
+ */
+function calculateFinalPrice(price, discountPercent) {
+    return price - calculateDiscount(price, discountPercent);
+}
+
+/**
+ * Статус наличия товара.
+ */
+function getProductStatus(item) {
+    if (item.isAvailable) {
+        return 'В наличии';
+    }
+
+    return 'Нет в наличии';
+}
+
+/**
+ * Краткое описание товара для карточки или консоли.
+ */
+function createProductSummary(item) {
+    const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
+
+    return `${item.title}: ${formatPrice(finalPrice)}. Статус: ${getProductStatus(item)}.`;
+}
+
+/**
+ * Учебный блок на главной странице: результаты в консоль
+ * и безопасный вывод текста на страницу.
+ */
+function initProductDemo() {
+    const messageElement = document.querySelector('.js-message');
+    const outputElement = document.querySelector('.product-output');
+
+    if (!messageElement || !outputElement) {
+        return;
+    }
+
+    if (typeof product === 'undefined') {
+        messageElement.textContent = 'Не найден файл js/data.js.';
+        return;
+    }
+
+    const discountValue = calculateDiscount(product.price, product.discountPercent);
+    const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+    const summary = createProductSummary(product);
+
+    // Операторы сравнения и логические операторы.
+    const isDiscounted = product.discountPercent > 0;
+    const canOrder = product.price > 0 && product.isAvailable === true;
+
+    console.log('ПР №15. Объект товара:', product);
+    console.table(product);
+    console.log('formatPrice:', formatPrice(product.price));
+    console.log('calculateDiscount:', discountValue);
+    console.log('calculateFinalPrice:', finalPrice);
+    console.log('getProductStatus:', getProductStatus(product));
+    console.log('createProductSummary:', summary);
+    console.log('Есть скидка:', isDiscounted, '| Можно заказать:', canOrder);
+
+    messageElement.textContent = 'JavaScript подключён корректно.';
+
+    outputElement.textContent = [
+        product.title,
+        `Цена: ${formatPrice(product.price)}`,
+        `Скидка ${product.discountPercent}%: ${formatPrice(discountValue)}`,
+        `Итоговая цена: ${formatPrice(finalPrice)}`,
+        `Статус: ${getProductStatus(product)}`,
+        '',
+        summary
+    ].join('\n');
+}
+
+initProductDemo();

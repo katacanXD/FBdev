@@ -1,5 +1,5 @@
 /*
-  Адаптивные стили для контрольной работы №3.
+  Адаптивные стили для контрольной работы №3 и КР №4.
   Подход: Mobile First.
   Базовые стили рассчитаны на мобильный экран.
   Расширения добавляются через min-width медиазапросы.
@@ -46,15 +46,19 @@ video {
 }
 
 main {
-    padding-block: clamp(16px, 4vw, 36px);
+    padding-block: clamp(16px, 3vw, 32px);
 }
 
 .hero {
-    margin-bottom: clamp(28px, 6vw, 56px);
+    margin-bottom: clamp(28px, 5vw, 56px);
 }
 
 .section {
-    margin-bottom: clamp(32px, 7vw, 72px);
+    margin-bottom: clamp(36px, 6vw, 72px);
+}
+
+.section:last-of-type {
+    margin-bottom: clamp(24px, 4vw, 48px);
 }
 
 /* Длинные слова и артикулы не должны ломать ширину блока. */
@@ -102,21 +106,20 @@ main {
     padding: 14px 2px;
     border-bottom: 1px solid var(--color-line);
     border-radius: 0;
-    color: var(--color-text);
-    font-size: 12px;
+    font-size: 15px;
 }
 
 .site-nav__link:hover {
-    color: var(--color-accent);
+    color: var(--color-text);
     background-color: transparent;
 }
 
 .site-nav__link--active,
 .site-nav__link--active:hover {
-    color: var(--color-accent);
+    padding-left: 12px;
+    color: var(--color-text);
     background-color: transparent;
     box-shadow: inset 2px 0 0 0 var(--color-accent);
-    padding-left: var(--space-sm);
 }
 
 .site-nav__item:last-child .site-nav__link {
@@ -127,11 +130,11 @@ main {
    4. Первый экран
    =============================== */
 .hero {
-    gap: clamp(20px, 5vw, 44px);
+    gap: clamp(24px, 5vw, 44px);
 }
 
 .hero__image {
-    max-width: 260px;
+    max-width: 300px;
 }
 
 /* ===============================
@@ -139,10 +142,6 @@ main {
    =============================== */
 .features {
     grid-template-columns: minmax(0, 1fr);
-}
-
-.feature {
-    padding-block: var(--space-md);
 }
 
 /* ===============================
@@ -175,6 +174,7 @@ main {
 .table-wrapper {
     border: none;
     border-radius: 0;
+    background-color: transparent;
     overflow: visible;
 }
 
@@ -201,8 +201,17 @@ main {
     white-space: nowrap;
 }
 
+/* Название таблицы остаётся для скринридера, но не дублирует h2. */
 .product-table caption {
-    padding: 0 0 var(--space-sm);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .product-table tr {
@@ -210,7 +219,7 @@ main {
     padding: var(--space-md);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
-    background-color: var(--color-surface);
+    background-color: var(--color-card);
 }
 
 .product-table th,
@@ -223,7 +232,7 @@ main {
     margin-bottom: 2px;
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted-2);
 }
@@ -258,15 +267,16 @@ main {
 }
 
 /* ===============================
-   11. Планшет: от 480px
+   11. Телефон крупнее: от 480px
    =============================== */
 @media (min-width: 480px) {
-    .hero__meta {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
     }
 
     .hero__image {
-        max-width: 320px;
+        max-width: 360px;
     }
 
     .order-form__actions {
@@ -276,6 +286,12 @@ main {
 
     .order-form__actions .button {
         width: auto;
+    }
+
+    /* Кнопки на странице товара снова в строку. */
+    .product-detail__actions {
+        display: flex;
+        flex-wrap: wrap;
     }
 
     /* Контакты: подпись и значение в одну строку. */
@@ -310,13 +326,25 @@ main {
     .table-wrapper {
         border: 1px solid var(--color-line);
         border-radius: var(--radius-lg);
+        background-color: var(--color-card);
         overflow-x: auto;
     }
 
     .product-table {
         display: table;
         min-width: 100%;
-        background-color: var(--color-surface);
+    }
+
+    .product-table caption {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: var(--space-md) var(--space-md) 0;
+        overflow: visible;
+        clip: auto;
+        clip-path: none;
+        white-space: normal;
     }
 
     .product-table thead {
@@ -375,7 +403,56 @@ main {
    13. Планшет: от 768px
    =============================== */
 @media (min-width: 768px) {
-    /* Меню снова в строку, «бургер» скрывается. */
+    /* Форма заявки: две колонки, широкие поля — на всю строку. */
+    .order-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) var(--space-lg);
+    }
+
+    .order-form__field--wide,
+    .order-form__actions {
+        grid-column: 1 / -1;
+    }
+
+    /* Модальное окно. */
+    .order-dialog {
+        padding: var(--space-xl);
+    }
+
+    /* Подвал в одну строку. */
+    .site-footer__inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--space-lg);
+    }
+
+    /* Отзывы. */
+    .reviews {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-lg);
+    }
+
+    /* Кнопка «Наверх» дальше от края. */
+    .scroll-top {
+        right: var(--space-xl);
+        bottom: var(--space-xl);
+    }
+}
+
+/* ===============================
+   14. Двухколоночные раскладки: от 900px
+   =============================== */
+@media (min-width: 900px) {
+    :root {
+        --header-height: 72px;
+    }
+
+    /*
+    Меню в строку: до 900px в шапке помещается логотип и «бургер»,
+    а семь пунктов меню переносились бы на вторую строку.
+    */
     .site-nav {
         width: auto;
     }
@@ -399,15 +476,15 @@ main {
     }
 
     .site-nav__link {
-        padding: 10px 12px;
+        padding: 10px 11px;
         border-bottom: none;
         border-radius: var(--radius-sm);
-        color: var(--color-muted);
+        font-size: 13px;
     }
 
     .site-nav__link--active,
     .site-nav__link--active:hover {
-        padding-left: 12px;
+        padding-left: 11px;
         border-radius: 0;
         box-shadow: inset 0 -2px 0 0 var(--color-accent);
     }
@@ -416,61 +493,14 @@ main {
         border-bottom: none;
     }
 
-    /* Форма заявки: две колонки, широкие поля — на всю строку. */
-    .order-form {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-md) var(--space-lg);
-    }
-
-    .order-form__field--wide,
-    .order-form__actions {
-        grid-column: 1 / -1;
-    }
-
-    /* Модальное окно. */
-    .order-dialog {
-        padding: var(--space-xl);
-    }
-
-    /* Подвал в одну строку. */
-    .site-footer__inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    /* Отзывы. */
-    .reviews {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-lg);
-    }
-
-    /* Кнопка «Наверх» дальше от края. */
-    .scroll-top {
-        right: var(--space-xl);
-        bottom: var(--space-xl);
-    }
-}
-
-/* ===============================
-   14. Двухколоночные раскладки: от 900px
-   =============================== */
-@media (min-width: 900px) {
-    .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-    }
-
     .hero {
-        grid-template-columns: minmax(0, 1.15fr) minmax(280px, 400px);
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
         align-items: center;
+        gap: clamp(32px, 5vw, 64px);
     }
 
     .hero__image {
         max-width: 100%;
-        aspect-ratio: 4 / 3;
     }
 
     /* Страница товара: изображение и описание в две колонки. */
@@ -480,8 +510,35 @@ main {
     }
 
     .product-detail .product-card__photo--large {
-        max-width: 560px;
+        max-width: 100%;
         margin-inline: auto;
+    }
+
+    /* Заголовок раздела слева, вводный текст справа. */
+    .section:not(.js-check) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+        column-gap: clamp(24px, 5vw, 64px);
+        align-items: end;
+    }
+
+    .section:not(.js-check) > * {
+        grid-column: 1 / -1;
+    }
+
+    .section:not(.js-check) > .section__kicker {
+        grid-column: 1 / -1;
+        margin-bottom: var(--space-xs);
+    }
+
+    .section:not(.js-check) > .section__title {
+        grid-column: 1;
+        margin-bottom: 0;
+    }
+
+    .section:not(.js-check) > .section__lead {
+        grid-column: 2;
+        margin-bottom: 4px;
     }
 }
 
@@ -500,7 +557,7 @@ main {
 
     .catalog-filters {
         position: sticky;
-        top: 96px;
+        top: calc(var(--header-height) + 24px);
         order: 0;
     }
 
@@ -508,9 +565,18 @@ main {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    /*
+    Каталог уже, чем главная: слева стоит колонка фильтров.
+    На 1024px три карточки в нём получаются слишком узкими,
+    поэтому каталог до 1280px показывает две колонки.
+    */
+    .catalog-products .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     /* Двухстрочные названия не «прыгают» между карточками. */
     .product-card__title {
-        min-height: 2.3em;
+        min-height: 2.5em;
     }
 }
 
@@ -518,8 +584,8 @@ main {
    16. Широкий экран: от 1280px
    =============================== */
 @media (min-width: 1280px) {
-    .products-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+    .catalog-products .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .features {
