@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#f3f0e9">
     <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,19 +41,13 @@
                     <a class="site-nav__link" href="catalog.html">Каталог</a>
                 </li>
                 <li class="site-nav__item">
+                    <a class="site-nav__link" href="contacts.html#delivery">Доставка и оплата</a>
+                </li>
+                <li class="site-nav__item">
                     <a class="site-nav__link" href="contacts.html">Контакты</a>
                 </li>
                 <li class="site-nav__item">
                     <a class="site-nav__link" href="order.html">Заявка</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-                </li>
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="contacts.html#feedback">Обратная связь</a>
                 </li>
             </ul>
         </nav>
@@ -67,6 +63,7 @@
         <article class="product-detail">
             <div class="product-detail__media">
                 <div class="product-card__badges">
+                    <span class="product-card__badge">−10%</span>
                     <span class="product-card__badge product-card__badge--hit">Хит</span>
                 </div>
                 <picture class="product-card__media">
@@ -94,7 +91,10 @@
                     Круглая фара в сборе: корпус, стекло и кронштейн. В комплекте идут
                     поворотники — всё подходит на Yamaha YBR 125 2009 года без доработок.
                 </p>
-                <p class="product-detail__price">3 200 руб.</p>
+                <p class="product-detail__price">
+                    <s class="product-detail__price-old"><span class="visually-hidden">Старая цена: </span>3 200 руб.</s>
+                    <span>2 880 руб.</span>
+                </p>
                 <div class="product-detail__actions">
                     <a class="button button--primary" href="order.html">Оформить заявку</a>
                     <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
@@ -132,7 +132,11 @@
                 </tr>
                 <tr>
                     <th scope="row">Цена</th>
-                    <td>3 200 руб.</td>
+                    <td>2 880 руб.</td>
+                </tr>
+                <tr>
+                    <th scope="row">Скидка</th>
+                    <td>10%</td>
                 </tr>
                 <tr>
                     <th scope="row">Наличие</th>
@@ -186,10 +190,10 @@
                     </span>
                 </p>
                 <p class="review__text">
-                    Заказывал боковое зеркало с подогревом. Пришло быстро, упаковано в пузырчатую плёнку и коробку,
-                    стекло целое, крепления не погнуты. Установил сам за полчаса, разъём подошёл без переделок.
-                    Подогрев работает, обзор нормальный, зеркало не дребезжит на неровностях. Продавец молодцы,
-                    отправили в день заказа и дали трек. Буду обращаться ещё.
+                    Заказывал зеркало нового образца. Пришло быстро, упаковано в пузырчатую плёнку и коробку,
+                    стекло целое, крепления не погнуты. Установил сам за полчаса, крепление M10 подошло
+                    без переделок. Обзор нормальный, зеркало не дребезжит на неровностях. Продавец молодец,
+                    отправил в день заказа и дал трек. Буду обращаться ещё.
                 </p>
             </article>
 
@@ -202,10 +206,10 @@
                     </span>
                 </p>
                 <p class="review__text">
-                    Брала решётку радиатора. В целом качество порадовало: пластик плотный, не хрупкий,
-                    крепления совпали, установка заняла немного времени. Цвет совпадает с кузовом,
-                    зазоры почти незаметные. Единственное — с одной стороны пришлось чуть подтянуть крепёж,
-                    чтобы село идеально ровно. Доставили раньше срока, упаковка была хорошая. За свои деньги — отличный вариант.
+                    Брала переднее крыло эндуро. В целом качество порадовало: пластик плотный, не хрупкий,
+                    крепления совпали, установка заняла немного времени. Цвет совпадает с фото,
+                    сидит ровно, зазоры минимальные. Единственное — с одной стороны пришлось чуть подтянуть крепёж,
+                    чтобы село идеально. Доставили раньше срока, упаковка была хорошая. За свои деньги — отличный вариант.
                 </p>
             </article>
         </div>
@@ -214,18 +218,65 @@
 </main>
 <footer class="site-footer">
     <div class="site-footer__inner">
-        <div>
-            <p>&copy; 2026 Bikes4all — учебный проект.</p>
-            <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+        <div class="site-footer__brand-col">
+            <a class="site-footer__logo" href="index.html">Bikes4all</a>
+            <p class="site-footer__about">
+                Запчасти для Yamaha YBR 125: оптика, пластик, зеркала и детали двигателя.
+                Подбираем по модели и году выпуска, отправляем по всей России.
+            </p>
+            <p class="site-footer__about">
+                Доставка по Москве — 1–2 дня, по России — 3–7 дней.
+                Оплата картой, наличными при получении или по счёту.
+            </p>
         </div>
-        <nav aria-label="Навигация в подвале">
+
+        <nav class="site-footer__col" aria-label="Навигация в подвале">
+            <p class="site-footer__title">Каталог</p>
             <ul class="site-footer__nav">
-                <li><a class="site-footer__link" href="index.html">Главная</a></li>
-                <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
-                <li><a class="site-footer__link" href="order.html">Заявка</a></li>
-                <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+                <li><a class="site-footer__link" href="catalog.html">Все товары</a></li>
+                <li><a class="site-footer__link" href="index.html#popular">Популярное</a></li>
+                <li><a class="site-footer__link" href="index.html#advantages">О магазине</a></li>
+                <li><a class="site-footer__link" href="order.html">Оставить заявку</a></li>
             </ul>
         </nav>
+
+        <div class="site-footer__col">
+            <p class="site-footer__title">Контакты</p>
+            <ul class="site-footer__contacts">
+                <li class="site-footer__contact">
+                    <svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/>
+                        <circle cx="12" cy="10" r="2.4"/>
+                    </svg>
+                    <span>127018, Москва, ул. Складочная, 1, стр. 18</span>
+                </li>
+                <li class="site-footer__contact">
+                    <svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+                    </svg>
+                    <a href="tel:+74951452090">+7 (495) 145-20-90</a>
+                </li>
+                <li class="site-footer__contact">
+                    <svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="3" y="5.5" width="18" height="13" rx="1.5"/>
+                        <path d="m4 7 8 5.6L20 7"/>
+                    </svg>
+                    <a href="mailto:zakaz@bikes4all.ru">zakaz@bikes4all.ru</a>
+                </li>
+                <li class="site-footer__contact">
+                    <svg class="site-footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="8.5"/>
+                        <path d="M12 7.5V12l3 2"/>
+                    </svg>
+                    <span>Пн–Пт 10:00–20:00, Сб–Вс 11:00–18:00</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="site-footer__bottom">
+        <p class="site-footer__copyright">© 2026 Bikes4all. Все права защищены.</p>
+        <p class="site-footer__disclaimer">Информация на сайте не является публичной офертой.</p>
     </div>
 
     <p class="site-footer__brand" aria-hidden="true">Bikes4all</p>

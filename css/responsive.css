@@ -397,6 +397,35 @@ main {
     .product-table tr:last-child td {
         border-bottom: none;
     }
+
+    /* Спецпредложение: фото, описание и цена в одну строку. */
+    .promo {
+        grid-template-columns: 160px minmax(0, 1fr) auto;
+        gap: var(--space-lg);
+        align-items: center;
+    }
+
+    .promo__media {
+        align-self: center;
+    }
+
+    .promo__image {
+        max-width: 160px;
+    }
+
+    .promo__buy {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .promo__buy .button {
+        width: auto;
+        margin-left: 0;
+    }
 }
 
 /* ===============================
@@ -419,13 +448,15 @@ main {
         padding: var(--space-xl);
     }
 
-    /* Подвал в одну строку. */
+    /* Подвал: две колонки, бренд на всю ширину. */
     .site-footer__inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: var(--space-lg);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-lg) var(--space-xl);
+    }
+
+    .site-footer__brand-col {
+        grid-column: 1 / -1;
+        max-width: 62ch;
     }
 
     /* Отзывы. */
@@ -493,6 +524,17 @@ main {
         border-bottom: none;
     }
 
+    /* Подвал: три колонки. */
+    .site-footer__inner {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 1.1fr);
+        gap: var(--space-xl);
+    }
+
+    .site-footer__brand-col {
+        grid-column: auto;
+        max-width: 44ch;
+    }
+
     .hero {
         grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
         align-items: center;
@@ -515,28 +557,28 @@ main {
     }
 
     /* Заголовок раздела слева, вводный текст справа. */
-    .section:not(.js-check) {
+    .section {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
         column-gap: clamp(24px, 5vw, 64px);
         align-items: end;
     }
 
-    .section:not(.js-check) > * {
+    .section > * {
         grid-column: 1 / -1;
     }
 
-    .section:not(.js-check) > .section__kicker {
+    .section > .section__kicker {
         grid-column: 1 / -1;
         margin-bottom: var(--space-xs);
     }
 
-    .section:not(.js-check) > .section__title {
+    .section > .section__title {
         grid-column: 1;
         margin-bottom: 0;
     }
 
-    .section:not(.js-check) > .section__lead {
+    .section > .section__lead {
         grid-column: 2;
         margin-bottom: 4px;
     }

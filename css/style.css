@@ -778,6 +778,10 @@ a:hover {
 }
 
 .product-card__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
     margin: 0;
     font-family: var(--font-display);
     font-size: 26px;
@@ -785,6 +789,15 @@ a:hover {
     letter-spacing: -0.02em;
     color: var(--color-text);
     font-variant-numeric: tabular-nums;
+}
+
+.product-card__price-old {
+    color: var(--color-muted-2);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-decoration: line-through;
 }
 
 .product-card--discount .product-card__price {
@@ -851,6 +864,10 @@ a:hover {
 }
 
 .product-detail__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
     margin: var(--space-xs) 0;
     font-family: var(--font-display);
     font-size: 36px;
@@ -858,6 +875,15 @@ a:hover {
     letter-spacing: -0.02em;
     color: var(--color-accent);
     font-variant-numeric: tabular-nums;
+}
+
+.product-detail__price-old {
+    color: var(--color-muted-2);
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-decoration: line-through;
 }
 
 .product-detail__actions {
@@ -1317,47 +1343,143 @@ a:hover {
    17. БЭМ-блок «Подвал сайта»
    =============================== */
 .site-footer {
-    padding-block: var(--space-xl) 96px;
+    padding-top: var(--space-2xl);
     color: var(--color-bg);
     background-color: var(--color-text);
 }
 
 .site-footer__inner {
     display: grid;
-    gap: var(--space-lg);
+    gap: var(--space-xl);
+    padding-bottom: var(--space-xl);
 }
 
-.site-footer p {
-    margin: 0;
+.site-footer__brand-col {
+    max-width: 44ch;
+}
+
+.site-footer__logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--color-bg);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+}
+
+.site-footer__logo::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+}
+
+.site-footer__logo:hover {
+    color: var(--color-bg);
+}
+
+.site-footer__about {
+    margin: 12px 0 0;
+    color: rgba(243, 240, 233, 0.64);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.65;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.site-footer__title {
+    margin: 0 0 14px;
+    color: var(--color-accent-soft);
     font-family: var(--font-mono);
     font-size: 11px;
-    line-height: 1.7;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(243, 240, 233, 0.62);
 }
 
 .site-footer__nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm) var(--space-lg);
+    display: grid;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .site-footer__link {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: rgba(243, 240, 233, 0.82);
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
     border-bottom: 1px solid transparent;
 }
 
 .site-footer__link:hover {
     color: var(--color-accent-soft);
     border-bottom-color: currentColor;
+}
+
+.site-footer__contacts {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer__contact {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: rgba(243, 240, 233, 0.72);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.site-footer__icon {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    fill: none;
+    stroke: var(--color-accent-soft);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.site-footer__contact a {
+    color: rgba(243, 240, 233, 0.86);
+    border-bottom: 1px solid rgba(243, 240, 233, 0.25);
+}
+
+.site-footer__contact a:hover {
+    color: var(--color-accent-soft);
+    border-bottom-color: currentColor;
+}
+
+.site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-block: 18px;
+    border-top: 1px solid rgba(243, 240, 233, 0.14);
+}
+
+.site-footer__copyright,
+.site-footer__disclaimer {
+    margin: 0;
+    color: rgba(243, 240, 233, 0.6);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
 }
 
 .site-footer a:focus-visible {
@@ -1367,7 +1489,7 @@ a:hover {
 /* Крупный декоративный вордмарк в подвале. */
 .site-footer .site-footer__brand {
     width: min(100% - 2 * var(--container-gutter), var(--container-width));
-    margin: var(--space-xl) auto 0;
+    margin: 8px auto 0;
     font-family: var(--font-display);
     font-size: clamp(44px, 12.5vw, 150px);
     font-weight: 800;
@@ -1528,50 +1650,108 @@ a:hover {
 }
 
 /* ===============================
-   21. Учебный блок «Проверка JavaScript» (ПР №15)
+   21. Блок «Специальное предложение»
    =============================== */
-.js-check {
-    padding: clamp(20px, 4vw, 36px);
+.promo {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: clamp(36px, 6vw, 72px);
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid var(--color-line);
+    border-left: 3px solid var(--color-accent);
     border-radius: var(--radius-lg);
-    background-color: var(--color-text);
-    color: var(--color-bg);
+    background-color: var(--color-card);
 }
 
-.js-check .section__title {
-    color: var(--color-bg);
-}
-
-.js-check .section__kicker {
-    color: #f4a887;
-}
-
-.js-check .section__lead {
-    color: rgba(243, 240, 233, 0.74);
-}
-
-.js-message {
-    margin: 0 0 var(--space-md);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-accent-soft);
-}
-
-.product-output {
+.promo__media {
     margin: 0;
-    padding: var(--space-md);
-    border: 1px solid rgba(243, 240, 233, 0.16);
-    border-radius: var(--radius-md);
-    background-color: rgba(243, 240, 233, 0.04);
-    color: var(--color-bg);
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 1.75;
-    white-space: pre-wrap;
-    overflow-x: auto;
+    align-self: start;
 }
 
-.product-output:focus-visible {
-    outline-color: var(--color-bg);
+.promo__image {
+    display: block;
+    width: 100%;
+    max-width: 88px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+.promo__kicker {
+    margin: 0 0 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.promo__title {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.promo__text {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+}
+
+.promo__note {
+    margin: 10px 0 0;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+
+.promo__buy {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-line);
+}
+
+.promo__prices {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+}
+
+.promo__old {
+    color: var(--color-muted-2);
+    font-size: 15px;
+}
+
+.promo__new {
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.promo__status {
+    margin: 0;
+    color: var(--color-success);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.promo__buy .button {
+    width: 100%;
+    margin-left: auto;
 }

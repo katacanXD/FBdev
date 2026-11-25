@@ -278,17 +278,14 @@ async function sendOrderToServer(order) {
 
         if (!response.ok) {
             const problem = await response.json().catch(() => ({}));
-            console.warn('Заявка не сохранена на сервере:', response.status, problem);
+            console.warn('Не удалось отправить заявку:', response.status, problem);
             return;
         }
 
         const saved = await response.json();
-        console.info('Заявка сохранена на Go-сервере, номер:', saved.id);
+        console.info('Заявка отправлена, номер:', saved.id);
     } catch (error) {
-        console.info(
-            'Go-сервер недоступен — заявка обработана в демонстрационном режиме.',
-            error.message
-        );
+        console.info('Сервер заявок недоступен:', error.message);
     }
 }
 
@@ -400,7 +397,7 @@ window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
 updateScrollTopVisibility();
 
 // ======================================================
-// 5. Практическая работа №15 — товар, расчёты и вывод
+// 5. Спецпредложение: данные товара и расчёты
 // ======================================================
 //
 // Функции работают с объектом товара из js/data.js.
@@ -446,7 +443,7 @@ function getProductStatus(item) {
 }
 
 /**
- * Краткое описание товара для карточки или консоли.
+ * Краткое описание товара для консоли и карточки.
  */
 function createProductSummary(item) {
     const finalPrice = calculateFinalPrice(item.price, item.discountPercent);
@@ -455,19 +452,20 @@ function createProductSummary(item) {
 }
 
 /**
- * Учебный блок на главной странице: результаты в консоль
- * и безопасный вывод текста на страницу.
+ * Заполняет блок «Скидка 10%» на главной странице данными товара.
+ * Такой же расчёт используется в карточке товара и в корзине на КР №4.
  */
-function initProductDemo() {
-    const messageElement = document.querySelector('.js-message');
-    const outputElement = document.querySelector('.product-output');
+function initProductPromo() {
+    const oldPriceElement = document.querySelector('.promo__old');
+    const newPriceElement = document.querySelector('.promo__new');
+    const statusElement = document.querySelector('.promo__status');
+    const noteElement = document.querySelector('.promo__note');
 
-    if (!messageElement || !outputElement) {
+    if (!oldPriceElement || !newPriceElement || !statusElement || !noteElement) {
         return;
     }
 
     if (typeof product === 'undefined') {
-        messageElement.textContent = 'Не найден файл js/data.js.';
         return;
     }
 
@@ -479,7 +477,7 @@ function initProductDemo() {
     const isDiscounted = product.discountPercent > 0;
     const canOrder = product.price > 0 && product.isAvailable === true;
 
-    console.log('ПР №15. Объект товара:', product);
+    console.log('Товар в спецпредложении:', product);
     console.table(product);
     console.log('formatPrice:', formatPrice(product.price));
     console.log('calculateDiscount:', discountValue);
@@ -488,17 +486,10 @@ function initProductDemo() {
     console.log('createProductSummary:', summary);
     console.log('Есть скидка:', isDiscounted, '| Можно заказать:', canOrder);
 
-    messageElement.textContent = 'JavaScript подключён корректно.';
-
-    outputElement.textContent = [
-        product.title,
-        `Цена: ${formatPrice(product.price)}`,
-        `Скидка ${product.discountPercent}%: ${formatPrice(discountValue)}`,
-        `Итоговая цена: ${formatPrice(finalPrice)}`,
-        `Статус: ${getProductStatus(product)}`,
-        '',
-        summary
-    ].join('\n');
+    oldPriceElement.textContent = formatPrice(product.price);
+    newPriceElement.textContent = formatPrice(finalPrice);
+    statusElement.textContent = getProductStatus(product);
+    noteElement.textContent = `Скидка ${product.discountPercent}%: ${formatPrice(discountValue)}. Действует при оформлении заявки на сайте.`;
 }
 
-initProductDemo();
+initProductPromo();
