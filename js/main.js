@@ -266,7 +266,7 @@ function collectFormData(form) {
 /**
  * Отправляет заявку на Go-сервер (папка server/).
  * Если сайт открыт как статика без сервера, форма остаётся
- * демонстрационной: показываем успех и пишем причину в консоль.
+ * локальной: показываем успех и пишем причину в консоль.
  */
 async function sendOrderToServer(order) {
     try {
@@ -302,7 +302,7 @@ function setupForm(formId, successId, dialogToClose) {
 
     form.addEventListener('submit', (event) => {
         // Отменяем стандартную отправку: данные уходят на Go-сервер
-        // через fetch, а без сервера форма работает как демонстрация.
+        // через fetch, а без сервера форма работает локально.
         event.preventDefault();
 
         if (!validateForm(form)) {
