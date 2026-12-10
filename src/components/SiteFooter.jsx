@@ -96,7 +96,11 @@ export default function SiteFooter() {
                             <FooterIcon name="hours" />
                             <span>{siteInfo.hours}</span>
                         </li>
-                        {/* Соцсеть — сразу после времени работы. */}
+                        <li className="site-footer__contact">
+                            <FooterIcon name="email" />
+                            <a href={siteInfo.emailHref}>{siteInfo.email}</a>
+                        </li>
+                        {/* Соцсеть — под почтой. */}
                         <li className="site-footer__contact">
                             <FooterIcon name="telegram" />
                             <a
@@ -107,10 +111,6 @@ export default function SiteFooter() {
                             >
                                 Telegram · {siteInfo.telegramLabel}
                             </a>
-                        </li>
-                        <li className="site-footer__contact">
-                            <FooterIcon name="email" />
-                            <a href={siteInfo.emailHref}>{siteInfo.email}</a>
                         </li>
                     </ul>
                 </div>
