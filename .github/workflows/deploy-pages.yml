@@ -39,6 +39,9 @@ jobs:
         env:
           # Базовый путь зависит от имени репозитория: username.github.io/<repo>/
           VITE_BASE: /${{ github.event.repository.name }}/
+          # Ключ Яндекс Карт: добавьте secret (или variable) VITE_MAP_API_KEY.
+          # Без него на странице контактов останется статическая карта.
+          VITE_MAP_API_KEY: ${{ secrets.VITE_MAP_API_KEY || vars.VITE_MAP_API_KEY }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

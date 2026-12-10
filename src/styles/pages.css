@@ -80,14 +80,25 @@
     margin: 0;
 }
 
+/*
+  Фотография истории всегда остаётся внутри рамки: ширину и высоту
+  задаёт контейнер, а object-fit: contain показывает мотоцикл целиком,
+  не обрезая его по краям.
+*/
+.history-figure__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-2);
+}
+
 .history-figure img {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-lg);
+    height: 100%;
+    object-fit: contain;
     background-color: var(--color-surface-2);
 }
 
@@ -103,9 +114,9 @@
     margin-top: clamp(20px, 4vw, 36px);
 }
 
-.history-figure--hero img {
+.history-figure--hero .history-figure__frame {
     aspect-ratio: 16 / 10;
-    max-height: 520px;
+    max-height: 560px;
 }
 
 .history-gallery {

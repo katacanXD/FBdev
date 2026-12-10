@@ -333,8 +333,63 @@ main {
 /* ===============================
    10. Подвал
    =============================== */
+/*
+  На телефоне подвал тоже двухколоночный: бренд занимает всю ширину,
+  ниже «Покупателям» и «Контакты» стоят рядом. Компактные размеры
+  шрифта и иконок нужны, чтобы обе колонки помещались на 360px.
+*/
 .site-footer__inner {
-    gap: var(--space-md);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg) var(--space-md);
+}
+
+.site-footer__brand-col {
+    grid-column: 1 / -1;
+    max-width: 62ch;
+}
+
+.site-footer__col {
+    min-width: 0;
+}
+
+@media (max-width: 767px) {
+    .site-footer__about {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .site-footer__title {
+        margin-bottom: 10px;
+        font-size: 10px;
+    }
+
+    .site-footer__nav {
+        gap: 10px;
+    }
+
+    .site-footer__link {
+        font-size: 13px;
+    }
+
+    .site-footer__contacts {
+        gap: 10px;
+    }
+
+    .site-footer__contact {
+        gap: 8px;
+        font-size: 12.5px;
+        line-height: 1.45;
+    }
+
+    .site-footer__icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .site-footer__contact a,
+    .site-footer__contact span {
+        overflow-wrap: anywhere;
+    }
 }
 
 /* ===============================

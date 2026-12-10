@@ -93,16 +93,29 @@ go -C server test ./...
 
 ### Ключ Яндекс Карт
 
-Ключ необязателен. Без него на странице контактов показывается
-статическая карта со ссылкой на Яндекс Карты.
+Карта интерактивная только при наличии ключа API. Без ключа
+показывается статическая карта и ссылка на Яндекс Карты — вёрстка
+и адрес работают в любом случае.
+
+Локально ключ задаётся в `.env` (файл в Git не попадает):
 
 ```bash
-cp .env.example .env
-# VITE_MAP_API_KEY=ваш-ключ
+VITE_MAP_API_KEY=ваш-ключ
 ```
 
-`.env` в Git не попадает. Старый способ `window.MAP_API_KEY`
-тоже поддерживается.
+Для GitHub Pages ключ добавляется один раз в настройках репозитория:
+**Settings → Secrets and variables → Actions → New repository secret**
+с именем `VITE_MAP_API_KEY`. Workflow передаёт его в сборку:
+
+```yaml
+VITE_MAP_API_KEY: ${{ secrets.VITE_MAP_API_KEY || vars.VITE_MAP_API_KEY }}
+```
+
+Можно использовать и **Variable** вместо **Secret** — ключ всё равно
+попадает в клиентский JavaScript, поэтому ограничьте его по HTTP referrer
+в кабинете Яндекс Разработчика (например, `katacanxd.github.io`).
+После добавления ключа нужен новый деплой: push в `kr-5` или
+**Actions → Deploy Bikes4all to GitHub Pages → Run workflow**.
 
 ## Маршруты
 

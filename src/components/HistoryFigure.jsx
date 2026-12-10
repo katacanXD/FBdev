@@ -10,15 +10,17 @@ export default function HistoryFigure({ image, className = '', priority = false 
 
     return (
         <figure className={`history-figure${className ? ` ${className}` : ''}`}>
-            <img
-                src={src}
-                alt={image.alt}
-                width="900"
-                height="600"
-                loading={priority ? 'eager' : 'lazy'}
-                decoding="async"
-                onError={() => setSrc(historyFallbackImage)}
-            />
+            <div className="history-figure__frame">
+                <img
+                    src={src}
+                    alt={image.alt}
+                    width="900"
+                    height="600"
+                    loading={priority ? 'eager' : 'lazy'}
+                    decoding="async"
+                    onError={() => setSrc(historyFallbackImage)}
+                />
+            </div>
             <figcaption>{image.caption}</figcaption>
         </figure>
     );

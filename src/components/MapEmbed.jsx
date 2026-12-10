@@ -103,6 +103,9 @@ export default function MapEmbed() {
         }
 
         if (!apiKey) {
+            console.info(
+                'Яндекс Карты: ключ VITE_MAP_API_KEY не задан — показана статическая карта.'
+            );
             setMode('static');
             return undefined;
         }
