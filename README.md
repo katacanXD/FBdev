@@ -386,31 +386,31 @@ FBdev/
 
 В репозитории есть workflow `.github/workflows/deploy-pages.yml`:
 он собирает проект и публикует `dist/` на GitHub Pages.
-Сейчас default-ветка репозитория — `feature/kr4-js-shop`, поэтому
-workflow срабатывает на push в неё и в `main`, а также запускается
-вручную через **Actions → Deploy Bikes4all to GitHub Pages → Run workflow**.
+Default-ветка репозитория сейчас — `kr-5`, поэтому workflow
+срабатывает на push в неё и в `main`, а также запускается вручную
+через **Actions → Deploy Bikes4all to GitHub Pages → Run workflow**.
 
-### Что сделать один раз в настройках
+### Настройки Pages (уже включены)
 
-1. Открыть <https://github.com/katacanXD/FBdev/settings/pages>.
-2. В блоке **Build and deployment → Source** выбрать **GitHub Actions**
-   вместо **Deploy from a branch**.
-3. Сохранить. Это отключает старую сборку сайта из HTML-файлов ветки.
+В репозитории выбран источник **GitHub Actions**:
+<https://github.com/katacanXD/FBdev/settings/pages> →
+**Build and deployment → Source: GitHub Actions**.
 
-> Важно: переключить источник нужно **до** слияния `kr-5` с default-веткой.
-> Если default-ветка продолжит собираться старой branch-сборкой, после
-> слияния она будет искать `index.html` в корне React-проекта и сайт
-> окажется пустым.
+> Если когда-нибудь вернуть **Deploy from a branch**, новая сборка
+> перестанет публиковаться: branch-сборка будет искать `index.html`
+> в корне React-проекта и сайт окажется пустым.
 
 ### Как выпустить новую версию
 
-1. Создать PR из `kr-5` в default-ветку:
-   <https://github.com/katacanXD/FBdev/compare/feature/kr4-js-shop...kr-5?expand=1>.
-2. Смержить PR.
-3. Workflow соберёт SPA и опубликует его; прогресс виден на вкладке
-   **Actions**, адрес сайта — <https://katacanxd.github.io/FBdev/>.
-4. При необходимости запустить workflow вручную: **Actions →
+1. Закоммитить изменения в `kr-5` (default-ветку) и запушить.
+2. Workflow сам соберёт SPA и опубликует его; прогресс виден
+   на вкладке **Actions**.
+3. Адрес сайта — <https://katacanxd.github.io/FBdev/>.
+4. При необходимости запустить деплой вручную: **Actions →
    Deploy Bikes4all to GitHub Pages → Run workflow**.
+
+Если позже изменения будут сливаться в `main`, workflow сработает
+и на этот push — оба имени ветки указаны в `on.push.branches`.
 
 ### Как устроена сборка для Pages
 
