@@ -385,11 +385,34 @@ FBdev/
 ## Публикация на GitHub Pages
 
 В репозитории есть workflow `.github/workflows/deploy-pages.yml`:
-при push в `main` он собирает проект и публикует `dist/`.
-В настройках репозитория нужно выбрать источник Pages
-**GitHub Actions**.
+он собирает проект и публикует `dist/` на GitHub Pages.
+Сейчас default-ветка репозитория — `feature/kr4-js-shop`, поэтому
+workflow срабатывает на push в неё и в `main`, а также запускается
+вручную через **Actions → Deploy Bikes4all to GitHub Pages → Run workflow**.
 
-Особенности сборки:
+### Что сделать один раз в настройках
+
+1. Открыть <https://github.com/katacanXD/FBdev/settings/pages>.
+2. В блоке **Build and deployment → Source** выбрать **GitHub Actions**
+   вместо **Deploy from a branch**.
+3. Сохранить. Это отключает старую сборку сайта из HTML-файлов ветки.
+
+> Важно: переключить источник нужно **до** слияния `kr-5` с default-веткой.
+> Если default-ветка продолжит собираться старой branch-сборкой, после
+> слияния она будет искать `index.html` в корне React-проекта и сайт
+> окажется пустым.
+
+### Как выпустить новую версию
+
+1. Создать PR из `kr-5` в default-ветку:
+   <https://github.com/katacanXD/FBdev/compare/feature/kr4-js-shop...kr-5?expand=1>.
+2. Смержить PR.
+3. Workflow соберёт SPA и опубликует его; прогресс виден на вкладке
+   **Actions**, адрес сайта — <https://katacanxd.github.io/FBdev/>.
+4. При необходимости запустить workflow вручную: **Actions →
+   Deploy Bikes4all to GitHub Pages → Run workflow**.
+
+### Как устроена сборка для Pages
 
 - `npm run build` — обычная сборка в `dist/` с корневым путём;
 - `npm run build:pages` — сборка с базой `/FBdev/`, копированием
@@ -398,7 +421,10 @@ FBdev/
   (`VITE_BASE`), поэтому форк с другим именем тоже соберётся;
 - `BrowserRouter` получает тот же базовый путь, поэтому прямые ссылки
   на `/catalog`, `/history` и `/account` работают после обновления
-  страницы.
+  страницы;
+- `404.html` — это копия `index.html`, поэтому GitHub Pages не отдаёт
+  свою страницу 404, а запускает SPA, который показывает
+  маршрут `*`.
 
 ## Предыдущие этапы
 

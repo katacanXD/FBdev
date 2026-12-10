@@ -1,8 +1,13 @@
 name: Deploy Bikes4all to GitHub Pages
+# В репозитории по умолчанию стоит ветка feature/kr4-js-shop,
+# поэтому деплой срабатывает и на неё, и на привычный main.
+# После смены default-ветки добавьте её имя в список push.branches.
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feature/kr4-js-shop
   workflow_dispatch:
 
 permissions:
