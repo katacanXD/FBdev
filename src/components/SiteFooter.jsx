@@ -1,5 +1,11 @@
-import { Link } from 'react-router-dom';
-import { siteInfo } from '../config/site.js';
+import { Link, NavLink } from 'react-router-dom';
+import { siteInfo, siteNavItems } from '../config/site.js';
+
+/*
+  Навигация в подвале повторяет шапку, но без пункта «Контакты»:
+  контактная информация стоит рядом отдельным блоком.
+*/
+const FOOTER_NAV_ITEMS = siteNavItems.filter((item) => item.to !== '/contacts');
 
 const FOOTER_ICONS = {
     address: (
@@ -56,19 +62,27 @@ export default function SiteFooter() {
                     </p>
                 </div>
 
-                <nav className="site-footer__col" aria-label="Навигация в подвале">
-                    <p className="site-footer__title">Покупателям</p>
+                <nav className="site-footer__col" aria-labelledby="footer-nav-title">
+                    <h2 className="site-footer__title" id="footer-nav-title">Навигация</h2>
                     <ul className="site-footer__nav">
-                        <li><Link className="site-footer__link" to="/catalog">Все товары</Link></li>
-                        <li><Link className="site-footer__link" to="/#popular">Популярное</Link></li>
-                        <li><Link className="site-footer__link" to="/contacts#delivery">Доставка и оплата</Link></li>
-                        <li><Link className="site-footer__link" to="/#advantages">О магазине</Link></li>
-                        <li><Link className="site-footer__link" to="/order">Оставить заявку</Link></li>
+                        {FOOTER_NAV_ITEMS.map((item) => (
+                            <li key={item.to}>
+                                <NavLink
+                                    className={({ isActive }) => (
+                                        `site-footer__link${isActive ? ' site-footer__link--active' : ''}`
+                                    )}
+                                    end={item.end}
+                                    to={item.to}
+                                >
+                                    {item.label}
+                                </NavLink>
+                            </li>
+                        ))}
                     </ul>
                 </nav>
 
                 <div className="site-footer__col">
-                    <p className="site-footer__title">Контакты</p>
+                    <h2 className="site-footer__title">Контакты</h2>
                     <ul className="site-footer__contacts">
                         <li className="site-footer__contact">
                             <FooterIcon name="address" />
@@ -77,10 +91,6 @@ export default function SiteFooter() {
                         <li className="site-footer__contact">
                             <FooterIcon name="phone" />
                             <a href={siteInfo.phoneHref}>{siteInfo.phone}</a>
-                        </li>
-                        <li className="site-footer__contact">
-                            <FooterIcon name="email" />
-                            <a href={siteInfo.emailHref}>{siteInfo.email}</a>
                         </li>
                         <li className="site-footer__contact">
                             <FooterIcon name="hours" />
@@ -97,6 +107,10 @@ export default function SiteFooter() {
                             >
                                 Telegram · {siteInfo.telegramLabel}
                             </a>
+                        </li>
+                        <li className="site-footer__contact">
+                            <FooterIcon name="email" />
+                            <a href={siteInfo.emailHref}>{siteInfo.email}</a>
                         </li>
                     </ul>
                 </div>

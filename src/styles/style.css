@@ -1440,6 +1440,12 @@ a:hover {
     border-bottom-color: currentColor;
 }
 
+.site-footer__link--active,
+.site-footer__link--active:hover {
+    color: var(--color-accent-soft);
+    border-bottom-color: currentColor;
+}
+
 .site-footer__contacts {
     display: grid;
     gap: 12px;
