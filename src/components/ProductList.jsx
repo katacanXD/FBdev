@@ -7,12 +7,13 @@ import ProductCard from './ProductCard.jsx';
 export default function ProductList({ products, showOrderButton = false, onOrder }) {
     return (
         <div className="products-grid">
-            {products.map((product) => (
+            {products.map((product, index) => (
                 <ProductCard
                     key={product.id}
                     product={product}
                     showOrderButton={showOrderButton}
                     onOrder={onOrder}
+                    index={index}
                 />
             ))}
         </div>

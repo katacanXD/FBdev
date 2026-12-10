@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
+import FavoriteButton from '../components/FavoriteButton.jsx';
 import ProductSpecs from '../components/ProductSpecs.jsx';
 import Rating from '../components/Rating.jsx';
 import ReviewsList from '../components/ReviewsList.jsx';
@@ -128,6 +129,11 @@ export default function ProductPage() {
                                     <Link className="button button--primary" to="/order">
                                         Оформить заявку
                                     </Link>
+                                    <FavoriteButton
+                                        product={product}
+                                        withLabel
+                                        className="product-detail__favorite"
+                                    />
                                     <Link className="button button--secondary" to="/catalog">
                                         Вернуться в каталог
                                     </Link>

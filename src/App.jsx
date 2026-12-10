@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
+import { FavoritesProvider } from './context/FavoritesContext.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
 import ContactsPage from './pages/ContactsPage.jsx';
@@ -22,17 +23,19 @@ import ProductPage from './pages/ProductPage.jsx';
 */
 export default function App() {
     return (
-        <Routes>
-            <Route element={<Layout />}>
-                <Route index element={<HomePage />} />
-                <Route path="catalog" element={<CatalogPage />} />
-                <Route path="product" element={<ProductPage />} />
-                <Route path="order" element={<OrderPage />} />
-                <Route path="contacts" element={<ContactsPage />} />
-                <Route path="history" element={<HistoryPage />} />
-                <Route path="account" element={<AccountPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-            </Route>
-        </Routes>
+        <FavoritesProvider>
+            <Routes>
+                <Route element={<Layout />}>
+                    <Route index element={<HomePage />} />
+                    <Route path="catalog" element={<CatalogPage />} />
+                    <Route path="product" element={<ProductPage />} />
+                    <Route path="order" element={<OrderPage />} />
+                    <Route path="contacts" element={<ContactsPage />} />
+                    <Route path="history" element={<HistoryPage />} />
+                    <Route path="account" element={<AccountPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                </Route>
+            </Routes>
+        </FavoritesProvider>
     );
 }

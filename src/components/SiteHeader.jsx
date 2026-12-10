@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { siteInfo, siteNavItems } from '../config/site.js';
+import ThemeToggle from './ThemeToggle.jsx';
 
 export default function SiteHeader() {
     const [isOpen, setIsOpen] = useState(false);
@@ -49,6 +50,8 @@ export default function SiteHeader() {
                 <NavLink className="site-header__logo" to="/">
                     {siteInfo.name}
                 </NavLink>
+
+                <ThemeToggle />
 
                 <button
                     className="site-nav__toggle"

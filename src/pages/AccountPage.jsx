@@ -3,31 +3,98 @@ import { Link } from 'react-router-dom';
 import AccountLoginForm from '../components/AccountLoginForm.jsx';
 import AccountProfileForm from '../components/AccountProfileForm.jsx';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
+import PersonIcon from '../components/PersonIcon.jsx';
+import ProductList from '../components/ProductList.jsx';
+import { ErrorState, LoadingState } from '../components/StateMessage.jsx';
+import { useFavorites } from '../context/FavoritesContext.jsx';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
+import { useProducts } from '../hooks/useProducts.js';
 import { formatDate, formatDateTime, getTopicLabel } from '../lib/format.js';
 import { ORDERS_STORAGE_KEY } from '../lib/orders.js';
 
 const ACCOUNT_STORAGE_KEY = 'bikes4all.account';
 const EMPTY_ORDERS = [];
 
-function getInitials(name) {
-    return name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((part) => part.charAt(0).toUpperCase())
-        .join('');
+function FavoritesSection({
+    favoritesCount,
+    products,
+    isLoading,
+    error,
+    onRetry,
+    showEmpty
+}) {
+    if (!showEmpty && favoritesCount === 0) {
+        return null;
+    }
+
+    return (
+        <section className="account-card account-favorites" aria-labelledby="account-favorites-title">
+            <div className="account-card__head">
+                <h2 className="account-card__title" id="account-favorites-title">
+                    Избранное{' '}
+                    {favoritesCount > 0 && (
+                        <span className="account-card__count">{favoritesCount}</span>
+                    )}
+                </h2>
+                <Link className="button button--secondary" to="/catalog">
+                    В каталог
+                </Link>
+            </div>
+
+            <p className="account-card__note">
+                Сердечки на карточках сохраняются в этом браузере и не пропадают
+                после перезагрузки.
+            </p>
+
+            {favoritesCount === 0 && (
+                <div className="account-empty">
+                    <p>
+                        Пока пусто. Нажмите на сердечко в карточке товара —
+                        он появится здесь.
+                    </p>
+                    <Link className="button button--secondary" to="/catalog">
+                        Выбрать товары
+                    </Link>
+                </div>
+            )}
+
+            {favoritesCount > 0 && isLoading && (
+                <LoadingState text="Загружаем избранное…" />
+            )}
+
+            {favoritesCount > 0 && !isLoading && error && (
+                <ErrorState message={error} onRetry={onRetry} />
+            )}
+
+            {favoritesCount > 0 && !isLoading && !error && (
+                products.length > 0 ? (
+                    <ProductList products={products} />
+                ) : (
+                    <p className="account-card__note">
+                        Товары из избранного больше недоступны.
+                    </p>
+                )
+            )}
+        </section>
+    );
 }
 
 export default function AccountPage() {
     usePageMeta(
         'Личный кабинет — Bikes4all',
-        'Личный кабинет Bikes4all: данные профиля и история заявок на запчасти для Yamaha YBR 125.'
+        'Личный кабинет Bikes4all: профиль, избранное и история заявок на запчасти для Yamaha YBR 125.'
     );
 
     const [account, setAccount] = useLocalStorage(ACCOUNT_STORAGE_KEY, null);
     const [orders] = useLocalStorage(ORDERS_STORAGE_KEY, EMPTY_ORDERS);
+    const { favorites, count: favoritesCount } = useFavorites();
+    const {
+        products,
+        isLoading: productsLoading,
+        error: productsError,
+        reload: reloadProducts
+    } = useProducts();
     const [isEditing, setIsEditing] = useState(false);
     const [shouldFocusProfile, setShouldFocusProfile] = useState(false);
     const [shouldFocusLogin, setShouldFocusLogin] = useState(false);
@@ -69,6 +136,7 @@ export default function AccountPage() {
 
     const ordersCount = Array.isArray(orders) ? orders.length : 0;
     const lastOrder = ordersCount > 0 ? orders[0] : null;
+    const favoriteProducts = products.filter((product) => favorites.includes(product.id));
 
     return (
         <>
@@ -82,12 +150,15 @@ export default function AccountPage() {
                     <p className="section__kicker">Кабинет</p>
                     <h1 className="section__title section__title--page">Личный кабинет</h1>
                     <p className="section__lead">
-                        Войдите в демо-кабинет, чтобы увидеть свои данные и заявки.
-                        Пароль не нужен: информация хранится только в этом браузере.
+                        Войдите в демо-кабинет, чтобы увидеть свои данные, избранное
+                        и заявки. Пароль не нужен: информация хранится только в этом браузере.
                     </p>
 
                     <div className="account-login">
                         <div className="account-card">
+                            <span className="account-avatar account-avatar--login" aria-hidden="true">
+                                <PersonIcon />
+                            </span>
                             <h2
                                 className="account-card__title"
                                 tabIndex={-1}
@@ -107,6 +178,7 @@ export default function AccountPage() {
                             </h2>
                             <ul className="account-benefits">
                                 <li>Профиль с контактами для связи.</li>
+                                <li>Избранные товары с сердечками.</li>
                                 <li>Заявки, отправленные с этого устройства.</li>
                                 <li>Данные о товаре и теме обращения.</li>
                             </ul>
@@ -116,6 +188,15 @@ export default function AccountPage() {
                             </p>
                         </aside>
                     </div>
+
+                    <FavoritesSection
+                        favoritesCount={favoritesCount}
+                        products={favoriteProducts}
+                        isLoading={productsLoading}
+                        error={productsError}
+                        onRetry={reloadProducts}
+                        showEmpty={false}
+                    />
                 </section>
             )}
 
@@ -124,15 +205,15 @@ export default function AccountPage() {
                     <p className="section__kicker">Кабинет</p>
                     <h1 className="section__title section__title--page">Личный кабинет</h1>
                     <p className="section__lead">
-                        Здравствуйте, {account.name}. Здесь собраны ваши данные
-                        и заявки, отправленные с этого устройства.
+                        Здравствуйте, {account.name}. Здесь собраны ваши данные,
+                        избранное и заявки, отправленные с этого устройства.
                     </p>
 
                     <div className="account-layout">
                         <aside className="account-card account-profile" aria-labelledby="account-profile-title">
                             <div className="account-profile__head">
                                 <span className="account-avatar" aria-hidden="true">
-                                    {getInitials(account.name)}
+                                    <PersonIcon />
                                 </span>
                                 <div>
                                     <h2
@@ -144,6 +225,10 @@ export default function AccountPage() {
                                         {account.name}
                                     </h2>
                                     <p className="account-profile__meta">{account.email}</p>
+                                    <p className="account-profile__status">
+                                        <span className="account-profile__status-dot" aria-hidden="true" />
+                                        Клиент Bikes4all
+                                    </p>
                                 </div>
                             </div>
 
@@ -201,10 +286,8 @@ export default function AccountPage() {
                                     <span className="account-stat__label">последняя заявка</span>
                                 </div>
                                 <div className="account-stat">
-                                    <span className="account-stat__value account-stat__value--date">
-                                        {formatDate(account.createdAt)}
-                                    </span>
-                                    <span className="account-stat__label">профиль создан</span>
+                                    <span className="account-stat__value">{favoritesCount}</span>
+                                    <span className="account-stat__label">в избранном</span>
                                 </div>
                             </div>
 
@@ -279,6 +362,15 @@ export default function AccountPage() {
                                     </ul>
                                 )}
                             </section>
+
+                            <FavoritesSection
+                                favoritesCount={favoritesCount}
+                                products={favoriteProducts}
+                                isLoading={productsLoading}
+                                error={productsError}
+                                onRetry={reloadProducts}
+                                showEmpty
+                            />
                         </div>
                     </div>
                 </section>

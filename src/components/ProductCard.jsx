@@ -4,6 +4,7 @@ import {
     formatPrice,
     getProductBadges
 } from '../lib/format.js';
+import FavoriteButton from './FavoriteButton.jsx';
 import Rating from './Rating.jsx';
 
 const CARD_SIZES = '(min-width: 1024px) 33vw, (min-width: 640px) 45vw, 46vw';
@@ -13,7 +14,12 @@ const CARD_SIZES = '(min-width: 1024px) 33vw, (min-width: 640px) 45vw, 46vw';
   на главной есть кнопка «Заказать» (открывает диалог),
   в каталоге — только «Подробнее».
 */
-export default function ProductCard({ product, showOrderButton = false, onOrder }) {
+export default function ProductCard({
+    product,
+    showOrderButton = false,
+    onOrder,
+    index = 0
+}) {
     const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
     const hasDiscount = product.discountPercent > 0;
 
@@ -26,7 +32,15 @@ export default function ProductCard({ product, showOrderButton = false, onOrder 
     const badges = getProductBadges(product);
 
     return (
-        <article className={cardClassName}>
+        <article
+            className={cardClassName}
+            style={{ '--card-index': index }}
+        >
+            <FavoriteButton
+                product={product}
+                className="product-card__favorite"
+            />
+
             {badges.length > 0 && (
                 <div className="product-card__badges">
                     {badges.map((badge) => (

@@ -4,6 +4,28 @@
     <meta charset="UTF-8">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#f3f0e9">
+    <script>
+        (function () {
+            try {
+                var stored = window.localStorage.getItem('bikes4all.theme');
+                var theme = stored === 'light' || stored === 'dark'
+                    ? stored
+                    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+                document.documentElement.dataset.theme = theme;
+
+                var themeColor = document.querySelector('meta[name="theme-color"]');
+
+                if (themeColor) {
+                    themeColor.setAttribute('content', theme === 'dark' ? '#12110e' : '#f3f0e9');
+                }
+            } catch (error) {
+                document.documentElement.dataset.theme = 'light';
+            }
+
+            document.documentElement.classList.add('js');
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">

@@ -1,0 +1,642 @@
+
+/* ===============================
+   Тема: кнопка «луна / солнце»
+   =============================== */
+.theme-toggle {
+    position: relative;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease,
+        color 0.18s ease, transform 0.18s ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.theme-toggle__icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.24, 1),
+        opacity 0.25s ease;
+}
+
+.theme-toggle__icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle__icon--moon {
+    opacity: 1;
+    transform: none;
+}
+
+.theme-toggle__icon--sun {
+    opacity: 0;
+    transform: translateY(130%) rotate(90deg);
+}
+
+[data-theme="dark"] .theme-toggle__icon--moon {
+    opacity: 0;
+    transform: translateY(-130%) rotate(-90deg);
+}
+
+[data-theme="dark"] .theme-toggle__icon--sun {
+    opacity: 1;
+    transform: none;
+}
+
+@media (min-width: 900px) {
+    .site-header__logo {
+        order: 1;
+    }
+
+    .site-nav {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .theme-toggle {
+        order: 3;
+        margin-left: var(--space-sm);
+    }
+}
+
+/* Мягкий переход цветов при смене темы. */
+@media (prefers-reduced-motion: no-preference) {
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+        transition: background-color 300ms ease, color 300ms ease,
+            border-color 300ms ease, box-shadow 300ms ease,
+            fill 300ms ease, stroke 300ms ease !important;
+    }
+
+    html.theme-switching .theme-toggle__icon {
+        transition: transform 350ms cubic-bezier(0.22, 0.8, 0.24, 1),
+            opacity 250ms ease !important;
+    }
+}
+
+[data-theme="dark"] .filters-form__checkbox:checked,
+[data-theme="dark"] .order-form__checkbox:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='%231b120a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/*
+  Подпись под фото в hero лежит на белой плашке, поэтому в тёмной
+  теме ей нужен тёмный цвет, а не светлый --color-muted-2.
+*/
+[data-theme="dark"] .hero__caption {
+    color: #5f5a51;
+}
+
+/* ===============================
+   Избранное
+   =============================== */
+.favorite {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 50%;
+    background-color: var(--color-card);
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease,
+        background-color 0.18s ease, transform 0.18s ease;
+}
+
+.favorite:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: scale(1.06);
+}
+
+.favorite:active {
+    transform: scale(0.96);
+}
+
+.favorite:focus-visible {
+    outline-color: var(--color-accent);
+}
+
+.favorite svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.favorite--active {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.favorite--active svg {
+    fill: currentColor;
+    animation: favorite-pop 0.32s ease;
+}
+
+.favorite--card {
+    width: 34px;
+    height: 34px;
+}
+
+.product-card__favorite {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    box-shadow: var(--shadow-card);
+}
+
+/* Кнопка с подписью на странице товара. */
+.favorite--labeled {
+    position: static;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    background-color: var(--color-card);
+}
+
+.favorite--labeled:hover {
+    color: var(--color-accent);
+    background-color: var(--color-card);
+    transform: translateY(-1px);
+}
+
+.favorite--labeled:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.favorite--labeled.favorite--active {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.favorite--labeled svg {
+    width: 17px;
+    height: 17px;
+}
+
+.product-detail__favorite {
+    width: 100%;
+}
+
+@keyframes favorite-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.22);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 639px) {
+    .product-card__favorite {
+        top: 10px;
+        left: 10px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .product-card__favorite svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* ===============================
+   Появление карточек
+   =============================== */
+.product-card {
+    animation: product-card-enter 0.42s cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+    animation-delay: calc(var(--card-index, 0) * 35ms);
+}
+
+@keyframes product-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-card {
+        animation: none;
+    }
+}
+
+/* ===============================
+   Личный кабинет: аватар и избранное
+   =============================== */
+.account-avatar {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--color-avatar-bg);
+    color: var(--color-avatar-ink);
+}
+
+.account-avatar svg {
+    width: 30px;
+    height: 30px;
+}
+
+.account-avatar--login {
+    width: 52px;
+    height: 52px;
+    margin-bottom: var(--space-sm);
+}
+
+.account-avatar--login svg {
+    width: 28px;
+    height: 28px;
+}
+
+.account-profile__status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0 0;
+    color: var(--color-muted-2);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.account-profile__status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-success);
+}
+
+.account-card__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    margin-left: 8px;
+    padding: 0 7px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-avatar-bg);
+    color: var(--color-avatar-ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+.account-favorites {
+    margin-top: var(--space-lg);
+}
+
+.account-favorites .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--space-md);
+}
+
+/* ===============================
+   Чат с консультантом
+   =============================== */
+:root {
+    --chat-size: 56px;
+    --chat-offset: 16px;
+}
+
+@media (min-width: 900px) {
+    :root {
+        --chat-size: 60px;
+        --chat-offset: 24px;
+    }
+}
+
+.chat-widget {
+    position: fixed;
+    right: 0;
+    bottom: calc(var(--chat-offset) + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    padding-right: calc(var(--chat-offset) + env(safe-area-inset-right, 0px));
+    padding-left: calc(var(--chat-offset) + env(safe-area-inset-left, 0px));
+    pointer-events: none;
+}
+
+.chat-widget > * {
+    pointer-events: auto;
+}
+
+.chat-launcher {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--chat-size);
+    height: var(--chat-size);
+    padding: 0;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 50%;
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    box-shadow: var(--shadow-float);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.chat-launcher:hover {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    transform: translateY(-2px);
+}
+
+.chat-launcher:active {
+    transform: scale(0.96);
+}
+
+.chat-launcher svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chat-launcher__dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--color-text);
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(360px, 100%);
+    max-height: min(520px, calc(100vh - var(--header-height, 64px) - var(--chat-offset) - var(--chat-size) - 24px));
+    max-height: min(520px, calc(100dvh - var(--header-height, 64px) - var(--chat-offset) - var(--chat-size) - 24px));
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    box-shadow: var(--shadow-float);
+    transform-origin: bottom right;
+    animation: chat-panel-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.chat-panel__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-line);
+    background-color: var(--color-surface-2);
+}
+
+.chat-panel__avatar {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--color-avatar-bg);
+    color: var(--color-avatar-ink);
+}
+
+.chat-panel__avatar svg {
+    width: 22px;
+    height: 22px;
+}
+
+.chat-panel__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.chat-panel__status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0 0;
+    color: var(--color-muted-2);
+    font-size: 11.5px;
+    line-height: 1.4;
+}
+
+.chat-panel__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-success);
+}
+
+.chat-panel__close {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-muted);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.chat-panel__close:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+.chat-panel__log {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 120px;
+    padding: 14px 16px;
+    overflow-y: auto;
+}
+
+.chat-message {
+    max-width: 88%;
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    animation: chat-message-in 0.18s ease both;
+}
+
+.chat-message--consultant {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+}
+
+.chat-message--user {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+}
+
+.chat-message--typing {
+    color: var(--color-muted-2);
+    font-style: italic;
+}
+
+.chat-panel__form {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px 4px;
+    border-top: 1px solid var(--color-line);
+}
+
+.chat-panel__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.chat-panel__input:focus-visible {
+    border-color: var(--color-accent);
+}
+
+.chat-panel__send {
+    flex: 0 0 auto;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 18px;
+}
+
+.chat-panel__send:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.chat-panel__note {
+    margin: 0;
+    padding: 6px 16px 14px;
+    color: var(--color-muted-2);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@keyframes chat-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes chat-message-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 479px) {
+    .chat-panel {
+        max-height: min(520px, calc(100dvh - var(--header-height, 64px) - var(--chat-offset) - var(--chat-size) - 20px));
+    }
+
+    .chat-panel__log {
+        min-height: 100px;
+    }
+}

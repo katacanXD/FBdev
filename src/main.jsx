@@ -5,6 +5,7 @@ import App from './App.jsx';
 import './styles/style.css';
 import './styles/responsive.css';
 import './styles/pages.css';
+import './styles/features.css';
 
 /*
   Класс .js на <html> включает мобильное меню с «бургером»:

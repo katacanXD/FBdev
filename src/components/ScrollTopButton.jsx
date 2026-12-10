@@ -1,21 +1,47 @@
 import { useEffect, useState } from 'react';
 
+const RING_RADIUS = 23;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
 /*
-  Кнопка «Наверх» появляется после прокрутки, чтобы не закрывать
-  содержимое первого экрана на телефоне.
+  Кнопка «Наверх»: круглая, с индикатором прогресса прокрутки по кольцу.
+  Появляется после 400px, при наведении стрелка чуть поднимается.
 */
 export default function ScrollTopButton() {
     const [isVisible, setIsVisible] = useState(false);
+    const [progress, setProgress] = useState(0);
 
     useEffect(() => {
-        const updateVisibility = () => {
-            setIsVisible(window.scrollY > 400);
+        let frame = null;
+
+        const update = () => {
+            frame = null;
+
+            const scrollTop = window.scrollY;
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+
+            setIsVisible(scrollTop > 400);
+            setProgress(scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 0);
         };
 
-        window.addEventListener('scroll', updateVisibility, { passive: true });
-        updateVisibility();
+        const handleScroll = () => {
+            if (frame === null) {
+                frame = window.requestAnimationFrame(update);
+            }
+        };
 
-        return () => window.removeEventListener('scroll', updateVisibility);
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('resize', handleScroll);
+        update();
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', handleScroll);
+
+            if (frame !== null) {
+                window.cancelAnimationFrame(frame);
+            }
+        };
     }, []);
 
     const handleClick = (event) => {
@@ -27,8 +53,6 @@ export default function ScrollTopButton() {
             top: 0,
             behavior: prefersReducedMotion ? 'auto' : 'smooth'
         });
-
-        document.querySelector('.skip-link')?.focus({ preventScroll: true });
     };
 
     return (
@@ -38,7 +62,28 @@ export default function ScrollTopButton() {
             aria-label="Наверх страницы"
             onClick={handleClick}
         >
-            ↑
+            <svg className="scroll-top__ring" viewBox="0 0 52 52" aria-hidden="true">
+                <circle
+                    className="scroll-top__ring-track"
+                    cx="26"
+                    cy="26"
+                    r={RING_RADIUS}
+                />
+                <circle
+                    className="scroll-top__ring-value"
+                    cx="26"
+                    cy="26"
+                    r={RING_RADIUS}
+                    strokeDasharray={RING_CIRCUMFERENCE}
+                    strokeDashoffset={RING_CIRCUMFERENCE * (1 - progress)}
+                />
+            </svg>
+
+            <span className="scroll-top__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 19V5M6 11l6-6 6 6" />
+                </svg>
+            </span>
         </a>
     );
 }

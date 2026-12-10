@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import ChatWidget from './ChatWidget.jsx';
 import ScrollManager from './ScrollManager.jsx';
 import ScrollTopButton from './ScrollTopButton.jsx';
 import SiteFooter from './SiteFooter.jsx';
@@ -20,6 +21,7 @@ export default function Layout() {
             </main>
             <SiteFooter />
             <ScrollTopButton />
+            <ChatWidget />
         </>
     );
 }

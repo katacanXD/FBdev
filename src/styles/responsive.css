@@ -585,12 +585,6 @@ main {
         gap: var(--space-lg);
     }
 
-    /* Кнопка «Наверх» дальше от края. */
-    .scroll-top {
-        right: var(--space-xl);
-        bottom: var(--space-xl);
-    }
-
     /* Карта проезда выше на планшете и desktop. */
     .map-embed {
         height: 420px;
