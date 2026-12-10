@@ -6,7 +6,8 @@
    карточки тоже белые — снимок растворяется в карточке, а не
    висит белой плашкой на тёмном фоне.
    Файл: базовые стили и компоненты (mobile first).
-   Адаптивные раскладки — в css/responsive.css.
+   Адаптивные раскладки — в src/styles/responsive.css.
+   Стили новых страниц (история, личный кабинет) — в src/styles/pages.css.
    =============================================================== */
 
 /* ===============================
@@ -98,6 +99,20 @@ body {
     background-color: var(--color-bg);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/*
+  Атрибут hidden должен побеждать любые author-стили.
+  Так скрываются сообщения об успехе и сводка ошибок формы.
+*/
+[hidden] {
+    display: none !important;
 }
 
 main {
@@ -617,8 +632,10 @@ a:hover {
    =============================== */
 .products-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-md);
+
+    /* На телефоне две карточки в ряд, а не одна. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
 }
 
 /* ===============================
@@ -804,6 +821,11 @@ a:hover {
     gap: var(--space-sm);
     margin-top: auto;
     padding-top: var(--space-xs);
+}
+
+/* В каталоге кнопка «Подробнее» прижата к низу карточки. */
+.product-card > .product-card__button {
+    margin-top: auto;
 }
 
 .product-card__actions .button {

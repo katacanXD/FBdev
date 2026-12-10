@@ -1,0 +1,22 @@
+{
+  "name": "bikes4all",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "description": "Bikes4all — SPA интернет-магазина запчастей для Yamaha YBR 125 на React + Vite",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:pages": "vite build --mode pages && node scripts/postbuild-pages.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}

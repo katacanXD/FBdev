@@ -16,7 +16,7 @@ import (
 
 func main() {
 	addr := flag.String("addr", ":8080", "адрес и порт сервера, например :8080")
-	dir := flag.String("dir", "..", "каталог со статикой сайта")
+	dir := flag.String("dir", "../dist", "каталог с собранной статикой сайта")
 	ordersPath := flag.String("orders", "", "файл заявок (по умолчанию <dir>/data/orders.json)")
 	flag.Parse()
 

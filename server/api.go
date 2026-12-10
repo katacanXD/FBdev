@@ -315,10 +315,14 @@ func methodNotAllowed(allow string) http.HandlerFunc {
 	}
 }
 
-// newStaticHandler отдаёт файлы сайта. Отдельный случай — /index.html:
-// http.FileServer редиректит его на "/", а нам нужен обычный ответ 200.
+// newStaticHandler отдаёт файлы сайта. Отдельные случаи:
+//   - /index.html отдаётся напрямую (http.FileServer редиректит его на "/");
+//   - неизвестный маршрут без расширения (/catalog, /account) — это путь SPA,
+//     поэтому возвращается index.html, а маршрут разбирает React Router;
+//   - неизвестный /api/... остаётся 404, а не превращается в страницу сайта.
 func newStaticHandler(dir string) http.Handler {
 	files := http.FileServer(http.Dir(dir))
+	root := http.Dir(dir)
 	indexPath := filepath.Join(dir, "index.html")
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -326,6 +330,22 @@ func newStaticHandler(dir string) http.Handler {
 			serveIndexFile(w, r, indexPath)
 			return
 		}
+
+		if strings.HasPrefix(r.URL.Path, "/api/") {
+			http.NotFound(w, r)
+			return
+		}
+
+		if (r.Method == http.MethodGet || r.Method == http.MethodHead) &&
+			filepath.Ext(r.URL.Path) == "" {
+			if file, err := root.Open(r.URL.Path); err != nil {
+				serveIndexFile(w, r, indexPath)
+				return
+			} else {
+				file.Close()
+			}
+		}
+
 		files.ServeHTTP(w, r)
 	})
 }

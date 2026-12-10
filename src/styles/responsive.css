@@ -143,8 +143,83 @@ main {
 /* ===============================
    6. Сетка карточек товаров
    =============================== */
+/*
+  На телефоне две карточки в ряд (изменение КР №5).
+  Компактная типографика ниже нужна, чтобы содержимое карточки
+  помещалось в половину экрана даже на 360px.
+*/
 .products-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 639px) {
+    .product-card {
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .product-card__badges {
+        top: 14px;
+        right: 14px;
+        gap: 4px;
+    }
+
+    .product-card__badge {
+        padding: 3px 5px;
+        font-size: 9px;
+    }
+
+    .product-card__title {
+        min-height: 2.5em;
+        font-size: 15px;
+        line-height: 1.25;
+    }
+
+    .product-card__rating {
+        gap: 2px 6px;
+        font-size: 10px;
+    }
+
+    .product-card__stars {
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    .product-card__description {
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: 12.5px;
+        line-height: 1.45;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    .product-card__price {
+        gap: 2px 6px;
+        font-size: 18px;
+    }
+
+    .product-card__price-old {
+        font-size: 12px;
+    }
+
+    .product-card__actions {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .product-card__actions .button,
+    .product-card > .product-card__button {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 38px;
+        padding: 8px 6px;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+    }
 }
 
 /* ===============================
@@ -306,9 +381,7 @@ main {
     .products-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--space-lg);
-    }
-
-    /* Преимущества: две колонки. */
+    }    /* Преимущества: две колонки. */
     .features {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: var(--space-xl);

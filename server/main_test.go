@@ -341,3 +341,32 @@ func TestCORSPreflight(t *testing.T) {
 		t.Fatalf("Access-Control-Allow-Origin = %q, ожидался *", got)
 	}
 }
+
+// SPA: прямой заход на клиентский маршрут должен отдавать index.html,
+// а несуществующие файлы и /api/... — по-прежнему 404.
+func TestSPAFallback(t *testing.T) {
+	s := newTestServer(t)
+
+	root := filepath.Dir(filepath.Dir(s.ordersPath))
+	indexPath := filepath.Join(root, "index.html")
+	if err := os.WriteFile(indexPath, []byte("<!doctype html><title>spa</title>"), 0o644); err != nil {
+		t.Fatalf("не удалось создать index.html: %v", err)
+	}
+
+	for _, target := range []string{"/catalog", "/product", "/account", "/history"} {
+		rec := s.do(t, http.MethodGet, target, nil)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s: код = %d, ожидался 200", target, rec.Code)
+		}
+		if !strings.Contains(rec.Body.String(), "spa") {
+			t.Fatalf("%s: в ответе нет index.html (тело: %q)", target, rec.Body.String())
+		}
+	}
+
+	for _, target := range []string{"/missing.js", "/api/unknown"} {
+		rec := s.do(t, http.MethodGet, target, nil)
+		if rec.Code != http.StatusNotFound {
+			t.Fatalf("%s: код = %d, ожидался 404", target, rec.Code)
+		}
+	}
+}
