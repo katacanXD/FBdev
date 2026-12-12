@@ -9,7 +9,6 @@
     place-items: center;
     width: 44px;
     height: 44px;
-    margin-left: auto;
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--color-line-strong);
@@ -70,6 +69,14 @@
     transform: none;
 }
 
+/* Утилитарная группа: кабинет, тема и мобильное меню. */
+.site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
 @media (min-width: 900px) {
     .site-header__logo {
         order: 1;
@@ -80,9 +87,18 @@
         margin-left: auto;
     }
 
-    .theme-toggle {
+    .site-header__actions {
         order: 3;
-        margin-left: var(--space-sm);
+        margin-left: 0;
+    }
+
+    /* Тонкая черта отделяет действия от основной навигации. */
+    .site-header__actions::before {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 24px;
+        background-color: var(--color-line);
     }
 }
 
@@ -642,30 +658,41 @@
 }
 
 /* ===============================
-   Иконка личного кабинета в шапке
+   Кабинет в утилитарной группе шапки
    =============================== */
-.site-nav__account {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.site-header__account {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color 0.18s ease, color 0.18s ease,
+        background-color 0.18s ease, transform 0.18s ease;
 }
 
-.site-nav__account-icon {
+.site-header__account:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: translateY(-1px);
+}
+
+.site-header__account:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.site-header__account--active {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.site-header__account-icon {
     width: 20px;
     height: 20px;
-    flex: 0 0 auto;
-}
-
-@media (min-width: 900px) {
-    .site-nav__account {
-        display: inline-flex;
-        justify-content: center;
-        padding: 10px 12px;
-    }
-
-    .site-nav__account-label {
-        display: none;
-    }
 }
 
 /* ===============================

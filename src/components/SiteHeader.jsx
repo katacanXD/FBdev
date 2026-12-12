@@ -45,6 +45,8 @@ export default function SiteHeader() {
         return () => document.removeEventListener('keydown', handleKeyDown);
     }, [isOpen]);
 
+    const mainNavItems = siteNavItems.filter((item) => item.to !== '/account');
+
     return (
         <header className="site-header">
             <div className="site-header__inner">
@@ -52,18 +54,35 @@ export default function SiteHeader() {
                     {siteInfo.name}
                 </NavLink>
 
-                <ThemeToggle />
+                {/*
+                  Кабинет и тема — отдельные утилитарные действия,
+                  а не пункты основной навигации.
+                */}
+                <div className="site-header__actions">
+                    <NavLink
+                        className={({ isActive }) => (
+                            `site-header__account${isActive ? ' site-header__account--active' : ''}`
+                        )}
+                        to="/account"
+                        aria-label="Личный кабинет"
+                        title="Личный кабинет"
+                    >
+                        <PersonIcon className="site-header__account-icon" />
+                    </NavLink>
 
-                <button
-                    className="site-nav__toggle"
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls="site-nav"
-                    onClick={() => setIsOpen((open) => !open)}
-                >
-                    <span className="site-nav__toggle-icon" aria-hidden="true"></span>
-                    <span className="visually-hidden">Меню</span>
-                </button>
+                    <ThemeToggle />
+
+                    <button
+                        className="site-nav__toggle"
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls="site-nav"
+                        onClick={() => setIsOpen((open) => !open)}
+                    >
+                        <span className="site-nav__toggle-icon" aria-hidden="true"></span>
+                        <span className="visually-hidden">Меню</span>
+                    </button>
+                </div>
 
                 <nav
                     className={`site-nav${isOpen ? ' site-nav--open' : ''}`}
@@ -71,30 +90,19 @@ export default function SiteHeader() {
                     aria-label="Основная навигация"
                 >
                     <ul className="site-nav__list">
-                        {siteNavItems.map((item) => {
-                            const isAccount = item.to === '/account';
-
-                            return (
-                                <li className="site-nav__item" key={item.to}>
-                                    <NavLink
-                                        className={({ isActive }) => (
-                                            `site-nav__link${isAccount ? ' site-nav__account' : ''}${isActive ? ' site-nav__link--active' : ''}`
-                                        )}
-                                        end={item.end}
-                                        to={item.to}
-                                        aria-label={isAccount ? 'Личный кабинет' : undefined}
-                                        title={isAccount ? 'Личный кабинет' : undefined}
-                                    >
-                                        {isAccount ? (
-                                            <>
-                                                <PersonIcon className="site-nav__account-icon" />
-                                                <span className="site-nav__account-label">{item.label}</span>
-                                            </>
-                                        ) : item.label}
-                                    </NavLink>
-                                </li>
-                            );
-                        })}
+                        {mainNavItems.map((item) => (
+                            <li className="site-nav__item" key={item.to}>
+                                <NavLink
+                                    className={({ isActive }) => (
+                                        `site-nav__link${isActive ? ' site-nav__link--active' : ''}`
+                                    )}
+                                    end={item.end}
+                                    to={item.to}
+                                >
+                                    {item.label}
+                                </NavLink>
+                            </li>
+                        ))}
                     </ul>
                 </nav>
             </div>
