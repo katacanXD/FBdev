@@ -62,7 +62,7 @@ export default function SiteFooter() {
                     </p>
                 </div>
 
-                <nav className="site-footer__col" aria-labelledby="footer-nav-title">
+                <nav className="site-footer__col site-footer__nav-col" aria-labelledby="footer-nav-title">
                     <h2 className="site-footer__title" id="footer-nav-title">Навигация</h2>
                     <ul className="site-footer__nav">
                         {FOOTER_NAV_ITEMS.map((item) => (

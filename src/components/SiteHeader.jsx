@@ -59,6 +59,8 @@ export default function SiteHeader() {
                   а не пункты основной навигации.
                 */}
                 <div className="site-header__actions">
+                    <ThemeToggle />
+
                     <NavLink
                         className={({ isActive }) => (
                             `site-header__account${isActive ? ' site-header__account--active' : ''}`
@@ -69,8 +71,6 @@ export default function SiteHeader() {
                     >
                         <PersonIcon className="site-header__account-icon" />
                     </NavLink>
-
-                    <ThemeToggle />
 
                     <button
                         className="site-nav__toggle"
