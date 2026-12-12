@@ -643,9 +643,9 @@ main {
         border-bottom: none;
     }
 
-    /* Подвал: три колонки, навигация по центру. */
+    /* Подвал: три колонки. */
     .site-footer__inner {
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 1.1fr);
         gap: var(--space-xl);
     }
 

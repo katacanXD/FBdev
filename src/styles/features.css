@@ -78,17 +78,33 @@
 }
 
 @media (min-width: 900px) {
+    /*
+      Три равные части: логотип слева, меню ровно по центру,
+      утилитарная группа справа. Сетка центрирует меню точнее,
+      чем auto-margin между логотипом и действиями.
+    */
+    .site-header__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
     .site-header__logo {
-        order: 1;
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
     }
 
     .site-nav {
-        order: 2;
-        margin-left: auto;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        margin-left: 0;
     }
 
     .site-header__actions {
-        order: 3;
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
         margin-left: 0;
     }
 
