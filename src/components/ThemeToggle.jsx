@@ -16,25 +16,81 @@ const SUN_ICON = (
 
 /*
   В светлой теме на кнопке луна (следующая тема — тёмная),
-  в тёмной — солнце. Иконки меняются с лёгким вращением.
+  в тёмной — солнце.
+
+  В браузерах с View Transitions новая тема раскрывается круглой
+  волной от центра иконки. В остальных — мягко перекрашивается,
+  как раньше. При prefers-reduced-motion анимации отключаются.
 */
 export default function ThemeToggle() {
     const { theme, toggleTheme } = useTheme();
     const transitionTimer = useRef(null);
+    const waveInProgress = useRef(false);
+    const buttonRef = useRef(null);
 
     useEffect(() => () => {
         window.clearTimeout(transitionTimer.current);
-        document.documentElement.classList.remove('theme-switching');
+        document.documentElement.classList.remove('theme-switching', 'theme-wave');
     }, []);
 
+    const finishWave = () => {
+        window.clearTimeout(transitionTimer.current);
+        waveInProgress.current = false;
+        document.documentElement.classList.remove('theme-wave');
+    };
+
     const handleToggle = () => {
+        if (waveInProgress.current) {
+            return;
+        }
+
+        const root = document.documentElement;
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const supportsViewTransition = typeof document.startViewTransition === 'function';
+
+        if (!prefersReducedMotion && supportsViewTransition) {
+            const nextTheme = theme === 'dark' ? 'light' : 'dark';
+            const rect = buttonRef.current?.getBoundingClientRect();
+            const centerX = rect ? rect.left + rect.width / 2 : window.innerWidth - 40;
+            const centerY = rect ? rect.top + rect.height / 2 : 40;
+            const radius = Math.ceil(Math.hypot(
+                Math.max(centerX, window.innerWidth - centerX),
+                Math.max(centerY, window.innerHeight - centerY)
+            ));
+
+            root.style.setProperty('--theme-wave-x', `${centerX}px`);
+            root.style.setProperty('--theme-wave-y', `${centerY}px`);
+            root.style.setProperty('--theme-wave-radius', `${radius}px`);
+            root.classList.remove('theme-switching');
+            root.classList.add('theme-wave');
+            waveInProgress.current = true;
+
+            try {
+                const transition = document.startViewTransition(() => {
+                    /*
+                      Меняем атрибут синхронно, чтобы новый снимок страницы
+                      уже был в новой теме; состояние React обновится следом.
+                    */
+                    root.dataset.theme = nextTheme;
+                    toggleTheme();
+                });
+
+                // Страховка: если transition не завершится, вернём классы.
+                transitionTimer.current = window.setTimeout(finishWave, 1500);
+                transition.finished.then(finishWave, finishWave);
+            } catch (error) {
+                finishWave();
+                toggleTheme();
+            }
+
+            return;
+        }
 
         if (!prefersReducedMotion) {
-            document.documentElement.classList.add('theme-switching');
+            root.classList.add('theme-switching');
             window.clearTimeout(transitionTimer.current);
             transitionTimer.current = window.setTimeout(() => {
-                document.documentElement.classList.remove('theme-switching');
+                root.classList.remove('theme-switching');
             }, 360);
         }
 
@@ -53,6 +109,7 @@ export default function ThemeToggle() {
             aria-pressed={theme === 'dark'}
             title={label}
             onClick={handleToggle}
+            ref={buttonRef}
         >
             <span className="theme-toggle__icon theme-toggle__icon--moon">
                 {MOON_ICON}

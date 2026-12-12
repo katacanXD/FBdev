@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { siteInfo, siteNavItems } from '../config/site.js';
+import PersonIcon from './PersonIcon.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 
 export default function SiteHeader() {
@@ -70,19 +71,30 @@ export default function SiteHeader() {
                     aria-label="Основная навигация"
                 >
                     <ul className="site-nav__list">
-                        {siteNavItems.map((item) => (
-                            <li className="site-nav__item" key={item.to}>
-                                <NavLink
-                                    className={({ isActive }) => (
-                                        `site-nav__link${isActive ? ' site-nav__link--active' : ''}`
-                                    )}
-                                    end={item.end}
-                                    to={item.to}
-                                >
-                                    {item.label}
-                                </NavLink>
-                            </li>
-                        ))}
+                        {siteNavItems.map((item) => {
+                            const isAccount = item.to === '/account';
+
+                            return (
+                                <li className="site-nav__item" key={item.to}>
+                                    <NavLink
+                                        className={({ isActive }) => (
+                                            `site-nav__link${isAccount ? ' site-nav__account' : ''}${isActive ? ' site-nav__link--active' : ''}`
+                                        )}
+                                        end={item.end}
+                                        to={item.to}
+                                        aria-label={isAccount ? 'Личный кабинет' : undefined}
+                                        title={isAccount ? 'Личный кабинет' : undefined}
+                                    >
+                                        {isAccount ? (
+                                            <>
+                                                <PersonIcon className="site-nav__account-icon" />
+                                                <span className="site-nav__account-label">{item.label}</span>
+                                            </>
+                                        ) : item.label}
+                                    </NavLink>
+                                </li>
+                            );
+                        })}
                     </ul>
                 </nav>
             </div>
